@@ -1,9 +1,7 @@
-# MedCache — the consolidated system
+# MedCache 
 
 Validity-curated, service-partitioned longitudinal memory (**memory part**) + a conditional answer chain
-with a deterministic tier (**reasoning part**). This package reproduces the MedCache paper's system
-(METHOD_OUTLINE, frozen 2026-07-16) via the `PAPER` preset, and the evolved mm20 method (`OURS3`, default)
-— every intermediate arm of the repair ladder is a config, not a code fork.
+with a deterministic tier (**reasoning part**). 
 
 ## How to run
 
