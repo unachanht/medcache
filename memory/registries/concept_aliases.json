@@ -1,0 +1,81 @@
+{
+ "post-void residual": [
+  "pvr",
+  "post-void",
+  "residual urine"
+ ],
+ "alanine aminotransferase": [
+  "alt",
+  "gpt"
+ ],
+ "aspartate aminotransferase": [
+  "ast",
+  "got"
+ ],
+ "potassium": [
+  "k"
+ ],
+ "sodium": [
+  "na"
+ ],
+ "creatinine": [
+  "cr",
+  "cre",
+  "creatinine"
+ ],
+ "hemoglobin": [
+  "hgb",
+  "hb",
+  "hemoglobin"
+ ],
+ "glomerular filtration": [
+  "gfr",
+  "egfr"
+ ],
+ "fasting glucose": [
+  "ac",
+  "glucose ac",
+  "fasting"
+ ],
+ "glucose": [
+  "glucose",
+  "ac",
+  "sugar"
+ ],
+ "hba1c": [
+  "a1c",
+  "hba1c"
+ ],
+ "cholesterol": [
+  "chol",
+  "cholesterol t"
+ ],
+ "triglyceride": [
+  "tg",
+  "triglyceride"
+ ],
+ "platelet": [
+  "plt",
+  "platelet"
+ ],
+ "urea nitrogen": [
+  "bun"
+ ],
+ "lumbar traction": [
+  "lumbar traction"
+ ],
+ "cervical traction": [
+  "cervical traction"
+ ],
+ "blood pressure": [
+  "bp"
+ ],
+ "body weight": [
+  "bw",
+  "body weight"
+ ],
+ "uric acid": [
+  "ua",
+  "uric"
+ ]
+}

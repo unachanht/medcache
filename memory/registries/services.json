@@ -1,0 +1,303 @@
+{
+ "nephrology": {
+  "latin": [
+   "nephrology",
+   "dialysis",
+   "kidney (腎)內"
+  ],
+  "cjk": [
+   "腹膜透析",
+   "血液透析"
+  ]
+ },
+ "cardiology": {
+  "latin": [
+   "cardiology (心",
+   "echocardiogram"
+  ],
+  "cjk": [
+   "心臟血管內科"
+  ]
+ },
+ "cardiovascular_surgery": {
+  "latin": [
+   "cardiovascular surgery"
+  ],
+  "cjk": [
+   "心臟血管外科"
+  ]
+ },
+ "rehabilitation": {
+  "latin": [
+   "rehabilitation"
+  ],
+  "cjk": [
+   "復健科"
+  ]
+ },
+ "ophthalmology": {
+  "latin": [
+   "ophthalmology"
+  ],
+  "cjk": [
+   "眼科"
+  ]
+ },
+ "gastroenterology": {
+  "latin": [
+   "gastroenterology",
+   "gastroscopy"
+  ],
+  "cjk": [
+   "腸胃",
+   "肝膽胃腸"
+  ]
+ },
+ "ent": {
+  "latin": [
+   "ent ("
+  ],
+  "cjk": [
+   "耳鼻喉"
+  ]
+ },
+ "oncology_hematology": {
+  "latin": [
+   "oncology & hematology",
+   "chemotherapy"
+  ],
+  "cjk": [
+   "腫瘤科暨血液科",
+   "乳房門診"
+  ]
+ },
+ "radiation_oncology": {
+  "latin": [
+   "radiation oncology"
+  ],
+  "cjk": [
+   "放射腫瘤"
+  ]
+ },
+ "endocrinology": {
+  "latin": [
+   "endocrinology",
+   "diabetes integrated"
+  ],
+  "cjk": [
+   "新陳代謝"
+  ]
+ },
+ "urology": {
+  "latin": [
+   "urology"
+  ],
+  "cjk": [
+   "泌尿",
+   "脫垂尿失禁"
+  ]
+ },
+ "general_surgery": {
+  "latin": [
+   "general surgery",
+   "trauma surgery",
+   "外科ultrasound"
+  ],
+  "cjk": [
+   "一般外科",
+   "大腸直腸外科",
+   "小兒外科",
+   "直腸鏡",
+   "減重)外科"
+  ]
+ },
+ "dermatology": {
+  "latin": [
+   "dermatology"
+  ],
+  "cjk": [
+   "皮膚",
+   "形體美容",
+   "形美中心",
+   "一般雷射"
+  ]
+ },
+ "neurology": {
+  "latin": [
+   "neurology"
+  ],
+  "cjk": [
+   "神經醫學"
+  ]
+ },
+ "neurosurgery": {
+  "latin": [
+   "neurosurgery"
+  ],
+  "cjk": [
+   "神經外科"
+  ]
+ },
+ "orthopedics": {
+  "latin": [
+   "orthopedics"
+  ],
+  "cjk": [
+   "骨科"
+  ]
+ },
+ "plastic_surgery": {
+  "latin": [
+   "plastic surgery"
+  ],
+  "cjk": [
+   "整形外科"
+  ]
+ },
+ "pulmonology": {
+  "latin": [
+   "pulmonology",
+   "bronchoscopy"
+  ],
+  "cjk": [
+   "胸腔內科"
+  ]
+ },
+ "thoracic_surgery": {
+  "latin": [
+   "thoracic surgery"
+  ],
+  "cjk": [
+   "胸腔外科"
+  ]
+ },
+ "rheumatology": {
+  "latin": [
+   "allergy, immunology"
+  ],
+  "cjk": [
+   "過敏免疫風溼"
+  ]
+ },
+ "psychiatry": {
+  "latin": [
+   "psychiatry"
+  ],
+  "cjk": [
+   "精神科"
+  ]
+ },
+ "dentistry": {
+  "latin": [
+   "dentistry",
+   "periodontics",
+   "orthodontics",
+   "oral & maxillofacial",
+   "oral mucosal",
+   "denture"
+  ],
+  "cjk": [
+   "牙科",
+   "牙周病",
+   "齒顎矯正",
+   "口腔",
+   "牙髓病"
+  ]
+ },
+ "infectious_disease": {
+  "latin": [
+   "infectious disease",
+   "covid",
+   "m痘",
+   "pcr",
+   "vaccine"
+  ],
+  "cjk": [
+   "感染科",
+   "新冠",
+   "篩檢",
+   "檢疫",
+   "快篩",
+   "採檢",
+   "痘"
+  ]
+ },
+ "family_medicine": {
+  "latin": [
+   "family medicine"
+  ],
+  "cjk": [
+   "家庭醫學",
+   "家醫科",
+   "預防保健"
+  ]
+ },
+ "general_internal_medicine": {
+  "latin": [
+   "general internal medicine"
+  ],
+  "cjk": [
+   "一般內科",
+   "一般醫學內科"
+  ]
+ },
+ "gynecology": {
+  "latin": [
+   "gynecology"
+  ],
+  "cjk": [
+   "婦科",
+   "婦產",
+   "優生保健"
+  ]
+ },
+ "nutrition": {
+  "latin": [
+   "nutrition"
+  ],
+  "cjk": [
+   "營養科"
+  ]
+ },
+ "anesthesia_pain": {
+  "latin": [
+   "pain clinic"
+  ],
+  "cjk": [
+   "麻醉",
+   "疼痛門診",
+   "高壓氧"
+  ]
+ },
+ "imaging_lab": {
+  "latin": [
+   "medical imaging"
+  ],
+  "cjk": [
+   "影像醫學",
+   "臨床病理",
+   "影醫"
+  ]
+ },
+ "health_screening": {
+  "latin": [],
+  "cjk": [
+   "高檢",
+   "團檢",
+   "健康管理",
+   "健檢"
+  ]
+ },
+ "traditional_medicine": {
+  "latin": [],
+  "cjk": [
+   "傳統醫學"
+  ]
+ },
+ "advance_care": {
+  "latin": [],
+  "cjk": [
+   "預立醫療"
+  ]
+ }
+}
