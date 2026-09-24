@@ -1,0 +1,5 @@
+## Reference Threshold
+REFERENCE THRESHOLD. An anion gap GREATER THAN 12 mEq/L is HIGH (elevated / wide). An anion gap of 12
+mEq/L OR LESS is NORMAL. A normal anion gap is approximately 8–12 mEq/L. This single cut of 12 is the
+operative decision rule: compute the gap from the current sodium, chloride, and bicarbonate, compare to 12,
+and report HIGH if the computed value exceeds 12, otherwise NORMAL.

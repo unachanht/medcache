@@ -1,0 +1,8 @@
+## Kdigo Criteria
+KDIGO CRITERIA. By the Kidney Disease: Improving Global Outcomes (KDIGO) consensus, AKI is present if ANY
+of the following holds:
+  • serum creatinine rises by at least 0.3 mg/dL within 48 hours, OR
+  • serum creatinine rises to at least 1.5 times a known or presumed baseline within the prior 7 days, OR
+  • urine output falls below 0.5 mL/kg/h for at least 6 hours.
+When only laboratory data are available (no urine output), apply the creatinine-based limbs. The dominant,
+robust limb for a multi-visit laboratory record is the RATIO: peak creatinine ÷ baseline creatinine ≥ 1.5.

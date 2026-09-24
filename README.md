@@ -1,59 +1,166 @@
-# MedCache 
+# MedCache
 
-Validity-curated, service-partitioned longitudinal memory (**memory part**) + a conditional answer chain
-with a deterministic tier (**reasoning part**). 
+## Efficient and Temporally Valid Memory for Longitudinal Clinical Agents
 
-## How to run
+**Hei Ting (Una) Chan\*, Chenwei Wu\*, Xueshen Liu, Boyuan Zheng, Liyue Shen, Jiasi Chen, Z. Morley Mao**
 
-```bash
-# 0) environment (from the repo root)
-source .venv/bin/activate            # torch, transformers; no vLLM needed for memory-only use
+University of Michigan, Ann Arbor
 
-# 1) serve a reader (any OpenAI-compatible vLLM endpoint; the paper model:)
-CUDA_VISIBLE_DEVICES=<gpu> HF_HOME=/data/hf_home vllm serve Qwen/Qwen3.6-35B-A3B \
-  --served-model-name q36c --port 8011 --max-model-len 131072 \
-  --gpu-memory-utilization 0.62 --max-num-seqs 64 --enable-prefix-caching
-export MM20_VLLM_URL=http://localhost:8011/v1   # + MM20_JUDGE_URL for a separately pinned judge
+\*Equal contribution
 
-# 2) python API
-python - <<'PY'
-from pipeline.medcache import MedCache, PRESETS
-mc  = MedCache(PRESETS["OURS3"])       # "PAPER" reproduces the frozen paper system
-mem = mc.build_mm20(1000151835)        # Phase A: build the memory once (CPU, sub-second)
-q   = mc.mm20_questions(1000151835)[0]
-ans = mc.answer(mem, q)                # Phase B: route -> det/focused/coordination/reader
-print(ans.lane, ans.text)              # ans.trace has the packet/series/route audit record
-PY
+MedCache is a hybrid memory framework for clinical agents that reason over patient histories spanning multiple visits and specialties. It maintains a temporally valid patient state, organizes evidence into overlapping specialty memories, routes queries to the relevant evidence owners, and adaptively invokes a single reader or coordinated specialists.
 
-# 3) full mm20 benchmark run (writes experiments/mm20_answer_<tag>.json, per-axis report)
-python -m pipeline.medcache.eval.mm20 --preset OURS3 --workers 16 --tag _pkgsmoke
+This repository releases the **LEMMA-Bench construction and record-cleaning code**, alongside the MedCache memory and reasoning package. Start with the [MIMIC data-access and construction guide](docs/LEMMA_BENCH.md). Patient records and patient-derived annotations are not included.
 
-# 4) tests (LLM-free goldens; must stay green)
-python - <<'PY'
-import sys; sys.path.insert(0,'tests')
-import test_medcache_memory as T
-[getattr(T,n)() for n in dir(T) if n.startswith('test_')]; print("goldens OK")
-PY
+## Overview
+
+Longitudinal clinical reasoning requires more than retrieving a relevant fact: an agent must determine whether that fact is still valid, recover evidence across time, and reconcile constraints from different specialties.
+
+The paper studies four memory design choices: **curation, organization, retrieval, and memory-augmented reasoning**. Its central findings are:
+
+- **Temporal validity matters.** Retaining more history can expose agents to outdated or superseded evidence.
+- **Specialty memories need overlap.** Focused views reduce context, but exclusive partitions can hide shared evidence.
+- **Memory access and agent activation are separate decisions.** One reader can integrate evidence from several memories; coordinated specialists are useful when distinct clinical constraints must be reconciled.
+
+MedCache implements these principles in two stages:
+
+```mermaid
+flowchart LR
+    A[Longitudinal patient record] --> B[Temporal memory curation]
+    B --> C[Overlapping specialty memories]
+    Q[Clinical query] --> R[Learned owner router]
+    C --> R
+    R --> E[Routed evidence]
+    E --> S[Single reader]
+    E --> M[Specialist assessments and coordination]
+    S --> V[Answer verification]
+    M --> V
 ```
 
-## Config quick reference
+1. **Memory construction and updates:** normalize clinical facts, track temporal validity, retain clinically relevant trajectories, and organize evidence into overlapping specialty views with shared source identifiers.
+2. **Query-time execution:** select evidence owners, assemble deduplicated evidence, and choose the appropriate reasoning path. Stable guideline prefixes support reuse through prefix caching. In the paper, verification checks the generated answer and records agreement or a review flag without rewriting it.
 
-`MedCacheConfig` fields are the ablation surface (see `config.py` docstrings). Presets: `PAPER` (frozen
-paper method incl. conditional coordination), `OURS3` (default; all repairs + det tier), `OURS2`,
-`UNION_RAW` (delivery ceiling). Reader budgets/URLs come from env (`MM20_*`) or the dataclass.
+## LEMMA-Bench
 
-## Layout
+The paper introduces **LEMMA-Bench: Longitudinal EHR Memory for Medical Agents Benchmark**, constructed from de-identified MIMIC-IV v3.1 records.
 
-- `memory/`     Phase A + routing — see `memory/README.md`
-- `reasoning/`  the answer chain — see `reasoning/README.md`
-- `eval/`       mm20 benchmark runner, judge (+canary), micro/macro-8 reports
-- `trace.py`    per-question audit records (always persisted)
+| Property | Size |
+| --- | ---: |
+| Patients | 91 |
+| Admissions | 1,152 |
+| Average record span | 5.8 years |
+| Laboratory measurements | 193,394 |
+| Laboratory concepts | 381 |
+| Specialties | 10 |
+| Final multiple-choice questions | 188 |
 
-## Reproducibility contract
+The final questions cover **long-context evidence retrieval** (82), **cross-time evidence aggregation** (46), and **cross-specialty clinical reasoning** (60). Questions are linked to the record entries needed to answer them. The released construction code provides the original authoring prompts and structural, grounding, and record-necessity filters; human review is a separate step and is not inferred from an automated pass.
 
-- Goldens (`tests/test_medcache_memory.py`) pin the package to the validated runs at fact-id level.
-- The gate ships trained (`memory/assets/gate_mm20.pt`: weights + fold split + standardization + seed);
-  `memory/assets/retrain_gate.py` retrains for a new dataset.
-- Legacy wart, documented: aggregate hi/lo TAGS use the ours2-era value parser (`series.fval_legacy`),
-  the det tier uses the corrected one (`series.fval`) — collapsing them changes behavior; re-benchmark first.
-- `PAPER` preset on mm20 must reproduce ≈0.344 micro; `OURS3` ≈0.59 (q36c reader+judge).
+## Reproduce LEMMA-Bench construction
+
+**The patient records are extracted from MIMIC-IV 3.1 and MIMIC-IV-Note 2.2. They are not released on GitHub.** We release the code to select the cohort, clean the source records, assemble evidence atoms, generate candidate questions, and filter them locally.
+
+First obtain credentialed access, complete the required training, and sign the respective data use agreements on [MIMIC-IV](https://physionet.org/content/mimiciv/3.1/) and [MIMIC-IV-Note](https://physionet.org/content/mimic-iv-note/2.2/). Download these source tables through PhysioNet:
+
+- **MIMIC-IV 3.1 `hosp/`:** admissions, lab item definitions, lab events, and prescriptions.
+- **MIMIC-IV-Note 2.2 `note/`:** radiology and discharge notes.
+
+With Python 3.10+ and the downloaded CSV or CSV.gz files, run from this repository's root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lemma.txt
+
+export MIMIC_DATA=/secure/path/mimiciv/3.1/hosp
+export MIMIC_NOTE_DATA=/secure/path/mimic-iv-note/2.2/note
+
+python -m lemma_bench prepare --n 100 --pool 160 --min-visits 8
+```
+
+This selects patients with at least eight admissions and writes cleaned records, evidence atoms, authoring templates, and a construction manifest under `outputs/lemma/records/`. That directory and all generated patient artifacts are excluded from Git. Record preparation requires no model server.
+
+With an authorized local model endpoint serving the paper backbone as `q36c`:
+
+```bash
+python -m lemma_bench generate --base-url http://localhost:8011/v1 --model q36c
+python -m lemma_bench verify --base-url http://localhost:8011/v1 --model q36c
+python -m lemma_bench validate
+```
+
+See the [full construction guide](docs/LEMMA_BENCH.md) for exact filenames, extraction rules, output schemas, review steps, and using an authorized frozen annotation bundle. See [code provenance](docs/LEMMA_PROVENANCE.md) for the source files brought over from `medcache-org` and portability changes.
+
+**Rebuilding candidates does not guarantee the exact 188 questions.** Exact-question reproduction requires the frozen patient-derived benchmark and its associated atoms through authorized access. The public code validates those artifacts locally; it does not redistribute them. The paper-system evaluation entry points are included under `system/` and `experiments/`; see the [paper-system setup guide](docs/PAPER_SYSTEM.md).
+
+## Results reported in the paper
+
+On LEMMA-Bench with **Qwen 3.6-35B-A3B**, MedCache achieves **93.6% overall accuracy** using **8.7k input tokens per query**. Compared with ClinicalAgents, this is a numerical improvement of **2.1 percentage points** with **3.6× fewer input tokens**.
+
+| System | Overall accuracy | Mean input tokens / query |
+| --- | ---: | ---: |
+| Long-Context | 70.5% | 29.7k |
+| RAG | 48.9% | 14.5k |
+| Zep | 73.1% | 3.9k |
+| MemGPT | 61.1% | 4.1k |
+| Mem0 | 38.1% | 1.6k |
+| MDAgents | 86.2% | 23.9k |
+| Med-SRAF | 78.7% | 8.8k |
+| ClinicalAgents | 91.5% | 31.5k |
+| **MedCache** | **93.6%** | **8.7k** |
+
+Baseline values are from Table 1; MedCache values are from the main results and Table 7. Input tokens for multi-agent systems are summed across agents. The paper describes MemGPT, Zep, and Mem0 as policy-level implementations behind a common interface.
+
+Additional findings:
+
+- **Cross-backbone evaluation:** on Mistral-24B, MedCache matches all-active-memory accuracy at 92.0% while reducing mean input tokens from 10.7k to 8.4k (Table 7).
+- **Serving efficiency:** with 24 guideline modules, median time to first token is 0.165 seconds for MedCache versus 0.716 seconds for centralized execution, a 4.34× advantage in the evaluated setting (Table 6).
+- **External evaluation:** on eICU-CRD, MedCache achieves 85.6% overall accuracy while reading 27.5% of patient memory. On EHRNoteQA and LongHealth, it is more robust to added distractors, although full context performs better on the clean note datasets.
+
+These are manuscript results, not results generated from this checkout. The separate fixed-seed component ablation reports 92.0% for full MedCache (Table 5); the three-seed gate evaluation reports 91.9% ± 0.7 percentage points.
+
+## Run the paper system
+
+The default method is **Ours** (MedCache). The paper implementation includes temporal curation, overlapping specialty memories, learned owner routing, single-reader and coordinated-specialist execution, and experiment recipes.
+
+```bash
+python -m pip install -r requirements.txt
+bash experiments/00_validate.sh
+```
+
+Model evaluation additionally requires the authorized MIMIC inputs, the frozen benchmark and matching annotations, a configured model server, and a GPU for gate embeddings. Follow the [paper-system setup guide](docs/PAPER_SYSTEM.md), then run:
+
+```bash
+bash experiments/prepare_local_data.sh
+bash experiments/01_main_results.sh
+```
+
+`01_main_results.sh` evaluates **Ours** by default. Set `MEDCACHE_ONLY_SYS=all` to include the implemented main-table comparison systems. The separate [experiment recipes](experiments/README.md) cover ablations, multi-agent comparisons, external validation, serving measurements, and cross-backbone evaluation. Generated results remain local under the ignored `experiment_data/` directory.
+
+## Repository contents
+
+| Path | Purpose |
+| --- | --- |
+| [`system/pipeline/`](system/pipeline/) | Paper memory curation, specialty ownership, routing, evidence assembly, readers, coordination support, and verification |
+| [`system/scripts/`](system/scripts/) | Paper evaluation drivers and comparison methods |
+| [`system/clinical_facts.py`](system/clinical_facts.py) | Shared clinical fact schema |
+| [`system/configs/`](system/configs/) | Model and experiment configurations |
+| [`system/data/guideline_modules/`](system/data/guideline_modules/) | Patient-independent, hash-verified guideline modules |
+| [`experiments/`](experiments/) | Shell recipes for paper experiments |
+| [`lemma_bench/`](lemma_bench/) | MIMIC cohort extraction, record cleaning, question construction, and validation |
+| [`docs/LEMMA_BENCH.md`](docs/LEMMA_BENCH.md) | Credentialed data access and construction instructions |
+| [`docs/LEMMA_PROVENANCE.md`](docs/LEMMA_PROVENANCE.md) | Construction-code provenance and portability changes |
+| [`docs/PAPER_SYSTEM.md`](docs/PAPER_SYSTEM.md) | Paper-system setup, source provenance, and reproduction limits |
+| [`tests/`](tests/) | Checks using invented records; no patient data |
+
+## Citation
+
+If you use this work, please cite the manuscript. The entry below includes the supplied title and authors; publication details and an arXiv identifier can be added when available.
+
+```bibtex
+@misc{chan_medcache,
+  title  = {{MedCache}: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents},
+  author = {Chan, Hei Ting (Una) and Wu, Chenwei and Liu, Xueshen and
+            Zheng, Boyuan and Shen, Liyue and Chen, Jiasi and Mao, Z. Morley},
+  note   = {Manuscript}
+}
+```

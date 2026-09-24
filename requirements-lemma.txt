@@ -1,0 +1,2 @@
+# Record extraction/cleaning. Generation uses the Python standard library HTTP client.
+pandas>=2.2,<3

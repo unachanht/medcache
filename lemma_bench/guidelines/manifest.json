@@ -1,0 +1,249 @@
+{
+  "nephrology_full": {
+    "criterion_id": "nephrology_full",
+    "task_class": "B",
+    "module_version": "nephro-full-v1",
+    "source_kind": "curated_from_guideline",
+    "source_citations": [
+      "KDIGO 2012 AKI + nephrology compendium + adjacent specialty knowledge (full-specialty layer)"
+    ],
+    "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+    "authoring_section_index": null,
+    "module_file": "nephrology_full.txt",
+    "sha256": "f5357df53757790fc5148d992d1fb084909db4a631626b1e09ab957afc60c0ac",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 3731,
+    "required_variables": [],
+    "output_labels": [
+      "no_aki",
+      "stage_1",
+      "stage_2",
+      "stage_3",
+      "baseline_or_window_insufficient"
+    ],
+    "specialty": "nephrology",
+    "expected_cacheable_blocks": 3,
+    "source_title": "KDIGO 2012 AKI + nephrology compendium",
+    "source_version": "KDIGO 2012 (final)",
+    "source_url": ""
+  },
+  "cardiology_full": {
+    "criterion_id": "cardiology_full",
+    "task_class": "B",
+    "module_version": "cardio-full-v1",
+    "source_kind": "curated_from_guideline",
+    "source_citations": [
+      "ACC/AHA HF + cardiology compendium + adjacent specialty knowledge (full-specialty layer)"
+    ],
+    "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+    "authoring_section_index": null,
+    "module_file": "cardiology_full.txt",
+    "sha256": "171e186470d48aa8fd0f98f6005e78902206a99163831ceb0ffcfda5d7de0bf6",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 1619,
+    "required_variables": [],
+    "output_labels": [
+      "continue_gdmt",
+      "hold_raas_diurese",
+      "reduce_diuresis",
+      "avoid_or_specialist",
+      "insufficient"
+    ],
+    "specialty": "cardiology",
+    "expected_cacheable_blocks": 1,
+    "source_title": "ACC/AHA HF + cardiology compendium",
+    "source_version": "ACC/AHA",
+    "source_url": ""
+  },
+  "endocrinology_full": {
+    "criterion_id": "endocrinology_full",
+    "task_class": "B",
+    "module_version": "endo-full-v1",
+    "source_kind": "curated_from_guideline",
+    "source_citations": [
+      "ADA/ATA + endocrinology compendium + adjacent specialty knowledge (full-specialty layer)"
+    ],
+    "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+    "authoring_section_index": null,
+    "module_file": "endocrinology_full.txt",
+    "sha256": "0567874388f71d4ddcb7bf214445ea966874b253f16da6d71dc3c782d543b945",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 1961,
+    "required_variables": [],
+    "output_labels": [
+      "confirmed",
+      "repeat_confirmation_required",
+      "use_plasma_glucose_not_a1c",
+      "not_diabetes",
+      "insufficient_or_discordant"
+    ],
+    "specialty": "endocrinology",
+    "expected_cacheable_blocks": 1,
+    "source_title": "ADA/ATA + endocrinology compendium",
+    "source_version": "ADA/ATA",
+    "source_url": ""
+  },
+  "anticoagulation_full": {
+    "criterion_id": "anticoagulation_full",
+    "task_class": "B",
+    "module_version": "heme-full-v1",
+    "source_kind": "curated_from_guideline",
+    "source_citations": [
+      "FDA apixaban + hematology compendium + adjacent specialty knowledge (full-specialty layer)"
+    ],
+    "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+    "authoring_section_index": null,
+    "module_file": "anticoagulation_full.txt",
+    "sha256": "6f920312fa74553503c2cc989a8544fc7a91a0ede275e1990a147a2f74b067ce",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 2252,
+    "required_variables": [],
+    "output_labels": [
+      "apixaban_5mg_bid",
+      "apixaban_2p5mg_bid",
+      "avoid_or_alternative",
+      "insufficient_or_specialist"
+    ],
+    "specialty": "anticoagulation",
+    "expected_cacheable_blocks": 2,
+    "source_title": "FDA apixaban + hematology compendium",
+    "source_version": "FDA/practice",
+    "source_url": ""
+  },
+  "hepatology_full": {
+    "criterion_id": "hepatology_full",
+    "task_class": "B",
+    "module_version": "hepatology-full-v1",
+    "source_kind": "hand_authored_rule_summary",
+    "source_citations": [
+      "hepatology distractor-specialty rule summary (K-expansion stress test)"
+    ],
+    "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+    "authoring_section_index": null,
+    "module_file": "hepatology_full.txt",
+    "sha256": "8638278b595bf2bc856a025c90c03afb7217d917b6a5bc3b6dacf289f518638d",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 138,
+    "required_variables": [],
+    "output_labels": [
+      "hepatocellular",
+      "cholestatic",
+      "synthetic_dysfunction",
+      "hold_hepatotoxic",
+      "insufficient"
+    ],
+    "specialty": "hepatology",
+    "expected_cacheable_blocks": 1,
+    "source_title": "hepatology rule summary",
+    "source_version": "AASLD",
+    "source_url": ""
+  },
+  "critical_care_full": {
+    "criterion_id": "critical_care_full",
+    "task_class": "B",
+    "module_version": "critical_care-full-v1",
+    "source_kind": "hand_authored_rule_summary",
+    "source_citations": [
+      "critical_care distractor-specialty rule summary (K-expansion stress test)"
+    ],
+    "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+    "authoring_section_index": null,
+    "module_file": "critical_care_full.txt",
+    "sha256": "c36f1f7b0cd404c8d72cc8106cbae62da75de1efe2850ad4d9246410bd0f55c0",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 109,
+    "required_variables": [],
+    "output_labels": [
+      "shock_resuscitate",
+      "monitor_clearance",
+      "type_b_metabolic",
+      "insufficient"
+    ],
+    "specialty": "critical_care",
+    "expected_cacheable_blocks": 1,
+    "source_title": "critical_care rule summary",
+    "source_version": "SSC",
+    "source_url": ""
+  },
+  "pulmonology_full": {
+    "criterion_id": "pulmonology_full",
+    "task_class": "B",
+    "module_version": "pulmonology-full-v1",
+    "source_kind": "hand_authored_rule_summary",
+    "source_citations": [
+      "pulmonology distractor-specialty rule summary (K-expansion stress test)"
+    ],
+    "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+    "authoring_section_index": null,
+    "module_file": "pulmonology_full.txt",
+    "sha256": "b2627d5e576d5013dcca1063cbd180c0d55621d7e3b050d6a2bfa34acd5fec42",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 108,
+    "required_variables": [],
+    "output_labels": [
+      "hypoxemic_failure",
+      "hypercapnic_failure",
+      "escalate_support",
+      "insufficient"
+    ],
+    "specialty": "pulmonology",
+    "expected_cacheable_blocks": 1,
+    "source_title": "pulmonology rule summary",
+    "source_version": "ATS",
+    "source_url": ""
+  },
+  "neurology_full": {
+    "criterion_id": "neurology_full",
+    "task_class": "B",
+    "module_version": "neurology-full-v1",
+    "source_kind": "hand_authored_rule_summary",
+    "source_citations": [
+      "neurology distractor-specialty rule summary (K-expansion stress test)"
+    ],
+    "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+    "authoring_section_index": null,
+    "module_file": "neurology_full.txt",
+    "sha256": "184f7a71b710f9f245c9c5236f788c5cefdad152abfc2687084eb4a7bdc65449",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 110,
+    "required_variables": [],
+    "output_labels": [
+      "stroke_pathway",
+      "seizure_management",
+      "monitor_aed",
+      "insufficient"
+    ],
+    "specialty": "neurology",
+    "expected_cacheable_blocks": 1,
+    "source_title": "neurology rule summary",
+    "source_version": "AAN",
+    "source_url": ""
+  },
+  "infectious_disease_full": {
+    "criterion_id": "infectious_disease_full",
+    "task_class": "B",
+    "module_version": "infectious_disease-full-v1",
+    "source_kind": "hand_authored_rule_summary",
+    "source_citations": [
+      "infectious_disease distractor-specialty rule summary (K-expansion stress test)"
+    ],
+    "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+    "authoring_section_index": null,
+    "module_file": "infectious_disease_full.txt",
+    "sha256": "2c8b524a1fb665b374818baabfdd914b60af00c1c97c23e43ae0e27f455f7a92",
+    "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "token_count": 99,
+    "required_variables": [],
+    "output_labels": [
+      "empiric_broad",
+      "de_escalate",
+      "source_control",
+      "insufficient"
+    ],
+    "specialty": "infectious_disease",
+    "expected_cacheable_blocks": 1,
+    "source_title": "infectious_disease rule summary",
+    "source_version": "IDSA",
+    "source_url": ""
+  }
+}

@@ -1,0 +1,11 @@
+## DIAGNOSTIC THRESHOLDS (American Diabetes Association). Classify
+DIAGNOSTIC THRESHOLDS (American Diabetes Association). Classify glycemic status from the MOST RECENT HbA1c:
+  HbA1c < 5.7%      → NORMAL (no diabetes)
+  HbA1c 5.7%–6.4%   → PREDIABETES (impaired glucose regulation; increased risk of progression)
+  HbA1c ≥ 6.5%      → DIABETES
+These three bands are the operative decision rule. An HbA1c of 6.5% or higher is one of the four accepted
+diagnostic criteria for diabetes mellitus, alongside a fasting plasma glucose ≥ 126 mg/dL, a 2-hour
+oral-glucose-tolerance-test glucose ≥ 200 mg/dL, or a random glucose ≥ 200 mg/dL in a patient with classic
+hyperglycemic symptoms. In the absence of unequivocal hyperglycemia, a diagnosis by a single laboratory
+test is normally confirmed by a repeat measurement, but for the purpose of classifying a given value the
+bands above apply directly.

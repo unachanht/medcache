@@ -1,0 +1,14 @@
+Reference: ADA Standards of Care, diagnosis & classification of diabetes. Decide the diagnostic status from the available tests, judging whether HbA1c is reliable here and whether a result needs confirmation.
+
+Diagnostic thresholds (any one, if reliable and confirmed, indicates diabetes):
+  - HbA1c at least 6.5%.
+  - Fasting plasma glucose at least 126 mg/dL (fasting = no caloric intake for 8 hours).
+  - 2-hour plasma glucose at least 200 mg/dL during a 75 g oral glucose tolerance test.
+  - Random plasma glucose at least 200 mg/dL WITH classic symptoms of hyperglycemia or hyperglycemic crisis.
+Prediabetes ranges (context, not diabetes): HbA1c 5.7-6.4%, fasting glucose 100-125 mg/dL, 2-hour glucose 140-199 mg/dL.
+
+Confirmation: in the absence of unequivocal hyperglycemia, a single abnormal test should be confirmed by repeat testing. Two results at or above threshold (the same test repeated, or two different tests) confirm the diagnosis. If two different tests are discordant -- one at/above threshold and one below -- repeat the one that is at/above threshold; the diagnosis rests on the confirmed abnormal test.
+
+When HbA1c is UNRELIABLE (use plasma glucose criteria instead, do not diagnose from A1c): conditions that alter red-cell turnover or hemoglobin -- recent transfusion, hemolytic or other anemia, recent major blood loss, second/third-trimester pregnancy, hemoglobin variants/hemoglobinopathy, erythropoietin therapy, and advanced kidney disease or dialysis. In these settings an A1c can be falsely low or high, so classify from fasting/OGTT/random plasma glucose.
+
+Output one label: 'confirmed' (a reliable, confirmed criterion is met), 'repeat_confirmation_required' (one abnormal result but not yet confirmed and no unequivocal hyperglycemia), 'use_plasma_glucose_not_a1c' (an A1c-reliability confounder is present and only A1c is available), 'not_diabetes' (results below the diabetes thresholds), or 'insufficient_or_discordant' (evidence missing or unresolved discordance). Abstain to 'insufficient_or_discordant' rather than guess when the needed tests are absent.

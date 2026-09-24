@@ -1,0 +1,667 @@
+{
+ "_meta": {
+  "generated_by": "scripts/build_guideline_modules.py",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "apc_page_tokens": 1056,
+  "allowed_source_kind": [
+   "curated_from_guideline",
+   "hand_authored_rule_summary",
+   "verbatim_guideline_excerpt"
+  ],
+  "note": "Type-A modules are hand-authored rule summaries, NOT verbatim guideline text."
+ },
+ "anion_gap": {
+  "criterion_id": "anion_gap",
+  "task_class": "A",
+  "module_version": "legacy-type-a-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "Kraut & Madias, high anion-gap metabolic acidosis (NEJM review); KDIGO acid-base refs"
+  ],
+  "authoring_source": "data/expert_criteria_xl/anion_gap.json",
+  "authoring_section_index": 849,
+  "module_file": "legacy_type_a/anion_gap.txt",
+  "sha256": "b95ee0792c2a529c569f87d016ae9d8e52f30767c827af1f3c7eaa4823869f5f",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 113,
+  "required_variables": [
+   "sodium",
+   "chloride",
+   "bicarbonate"
+  ],
+  "output_labels": [
+   "normal",
+   "high"
+  ],
+  "specialty": "metabolic medicine",
+  "expected_cacheable_blocks": 0
+ },
+ "aki": {
+  "criterion_id": "aki",
+  "task_class": "A",
+  "module_version": "legacy-type-a-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012)"
+  ],
+  "authoring_source": "data/expert_criteria_xl/aki.json",
+  "authoring_section_index": 848,
+  "module_file": "legacy_type_a/aki_simplified.txt",
+  "sha256": "e0d63116a392e6191165876e2e8999943f74013500b82cfbc0cf9418ace35629",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 163,
+  "required_variables": [
+   "creatinine"
+  ],
+  "output_labels": [
+   "no",
+   "yes"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 0
+ },
+ "hba1c": {
+  "criterion_id": "hba1c",
+  "task_class": "A",
+  "module_version": "legacy-type-a-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "ADA Standards of Care in Diabetes \u2014 Diagnosis & Classification; Glycemic Targets"
+  ],
+  "authoring_source": "data/expert_criteria_xl/hba1c.json",
+  "authoring_section_index": 856,
+  "module_file": "legacy_type_a/hba1c.txt",
+  "sha256": "e94d8484c11b58e644300a024ecb7464f718e873f3c9b0bd76beb8b17d7b3808",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 261,
+  "required_variables": [
+   "hba1c"
+  ],
+  "output_labels": [
+   "normal",
+   "prediabetes",
+   "diabetes"
+  ],
+  "specialty": "diabetes and endocrinology",
+  "expected_cacheable_blocks": 0
+ },
+ "tsh": {
+  "criterion_id": "tsh",
+  "task_class": "A",
+  "module_version": "legacy-type-a-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "ATA Hypothyroidism (2014) & Hyperthyroidism/Thyrotoxicosis (2016) guidelines"
+  ],
+  "authoring_source": "data/expert_criteria_xl/tsh.json",
+  "authoring_section_index": 862,
+  "module_file": "legacy_type_a/tsh.txt",
+  "sha256": "5f20e99dd9456154ba94009a81357d401048e6c1774ecde807f784b32f114f4e",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 202,
+  "required_variables": [
+   "tsh"
+  ],
+  "output_labels": [
+   "normal",
+   "hypothyroidism",
+   "hyperthyroidism"
+  ],
+  "specialty": "endocrinology",
+  "expected_cacheable_blocks": 0
+ },
+ "nephrology_full": {
+  "criterion_id": "nephrology_full",
+  "task_class": "B",
+  "module_version": "nephro-full-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "KDIGO 2012 AKI + nephrology compendium + adjacent specialty knowledge (full-specialty layer)"
+  ],
+  "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+  "authoring_section_index": null,
+  "module_file": "specialists/nephrology_full.txt",
+  "sha256": "f5357df53757790fc5148d992d1fb084909db4a631626b1e09ab957afc60c0ac",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 3731,
+  "required_variables": [],
+  "output_labels": [
+   "no_aki",
+   "stage_1",
+   "stage_2",
+   "stage_3",
+   "baseline_or_window_insufficient"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 3,
+  "source_title": "KDIGO 2012 AKI + nephrology compendium",
+  "source_version": "KDIGO 2012 (final)",
+  "source_url": ""
+ },
+ "cardiology_full": {
+  "criterion_id": "cardiology_full",
+  "task_class": "B",
+  "module_version": "cardio-full-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "ACC/AHA HF + cardiology compendium + adjacent specialty knowledge (full-specialty layer)"
+  ],
+  "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+  "authoring_section_index": null,
+  "module_file": "specialists/cardiology_full.txt",
+  "sha256": "171e186470d48aa8fd0f98f6005e78902206a99163831ceb0ffcfda5d7de0bf6",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 1619,
+  "required_variables": [],
+  "output_labels": [
+   "continue_gdmt",
+   "hold_raas_diurese",
+   "reduce_diuresis",
+   "avoid_or_specialist",
+   "insufficient"
+  ],
+  "specialty": "cardiology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "ACC/AHA HF + cardiology compendium",
+  "source_version": "ACC/AHA",
+  "source_url": ""
+ },
+ "endocrinology_full": {
+  "criterion_id": "endocrinology_full",
+  "task_class": "B",
+  "module_version": "endo-full-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "ADA/ATA + endocrinology compendium + adjacent specialty knowledge (full-specialty layer)"
+  ],
+  "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+  "authoring_section_index": null,
+  "module_file": "specialists/endocrinology_full.txt",
+  "sha256": "0567874388f71d4ddcb7bf214445ea966874b253f16da6d71dc3c782d543b945",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 1961,
+  "required_variables": [],
+  "output_labels": [
+   "confirmed",
+   "repeat_confirmation_required",
+   "use_plasma_glucose_not_a1c",
+   "not_diabetes",
+   "insufficient_or_discordant"
+  ],
+  "specialty": "endocrinology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "ADA/ATA + endocrinology compendium",
+  "source_version": "ADA/ATA",
+  "source_url": ""
+ },
+ "anticoagulation_full": {
+  "criterion_id": "anticoagulation_full",
+  "task_class": "B",
+  "module_version": "heme-full-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "FDA apixaban + hematology compendium + adjacent specialty knowledge (full-specialty layer)"
+  ],
+  "authoring_source": "focused core + adjacent specialty compendium (original paraphrase); simulates a real specialist memory with within-specialty distractors; multi-page fixed prefix",
+  "authoring_section_index": null,
+  "module_file": "specialists/anticoagulation_full.txt",
+  "sha256": "6f920312fa74553503c2cc989a8544fc7a91a0ede275e1990a147a2f74b067ce",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 2252,
+  "required_variables": [],
+  "output_labels": [
+   "apixaban_5mg_bid",
+   "apixaban_2p5mg_bid",
+   "avoid_or_alternative",
+   "insufficient_or_specialist"
+  ],
+  "specialty": "anticoagulation",
+  "expected_cacheable_blocks": 2,
+  "source_title": "FDA apixaban + hematology compendium",
+  "source_version": "FDA/practice",
+  "source_url": ""
+ },
+ "cardiology_hf_xl": {
+  "criterion_id": "cardiology_hf_xl",
+  "task_class": "B",
+  "module_version": "acc-aha-hf-xl-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "ACC/AHA/HFSA + ESC heart-failure guidelines; standard cardiorenal practice"
+  ],
+  "authoring_source": "original paraphrase of standard HF classification/GDMT/cardiorenal practice (facts); carries the AKI-HF cardiorenal conflict; naturally >1 APC page",
+  "authoring_section_index": null,
+  "module_file": "specialists/cardiology_hf_xl.txt",
+  "sha256": "d0e504616be363c82b6bf8c875a53a52beffb5168fea35947d541be5749fc2fc",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 759,
+  "required_variables": [
+   "lvef",
+   "bnp",
+   "volume_status",
+   "serum_creatinine",
+   "potassium",
+   "medications"
+  ],
+  "output_labels": [
+   "continue_gdmt",
+   "hold_raas_diurese",
+   "reduce_diuresis",
+   "avoid_or_specialist",
+   "insufficient"
+  ],
+  "specialty": "cardiology",
+  "expected_cacheable_blocks": 0,
+  "source_title": "ACC/AHA/ESC Heart Failure guidelines (paraphrase)",
+  "source_version": "ACC/AHA HF",
+  "source_url": "https://www.ahajournals.org/hf-guideline",
+  "clause_provenance": {
+   "classification": "ACC/AHA HF Stages/EF",
+   "gdmt": "ACC/AHA four pillars",
+   "cardiorenal": "cardiorenal syndrome practice",
+   "med_safety": "HF med safety"
+  }
+ },
+ "anticoagulation_xl": {
+  "criterion_id": "anticoagulation_xl",
+  "task_class": "B",
+  "module_version": "apixaban-fda-xl-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "FDA ELIQUIS (apixaban) label \u2014 Dosage, Drug Interactions, Use in Specific Populations, Contraindications"
+  ],
+  "authoring_source": "original paraphrase of the FDA apixaban label facts (public domain) across a frozen factor inventory; naturally >1 APC page",
+  "authoring_section_index": null,
+  "module_file": "specialists/anticoagulation_xl.txt",
+  "sha256": "388613a4b50e83a6bc4ea6ee975311bcc1e9fe115231587324f3ad6e53c64289",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 1249,
+  "required_variables": [
+   "indication",
+   "age",
+   "weight",
+   "serum_creatinine",
+   "crcl",
+   "interacting_drugs",
+   "hepatic",
+   "bleeding",
+   "valve"
+  ],
+  "output_labels": [
+   "apixaban_5mg_bid",
+   "apixaban_2p5mg_bid",
+   "avoid_or_alternative",
+   "insufficient_or_specialist"
+  ],
+  "specialty": "anticoagulation",
+  "expected_cacheable_blocks": 1,
+  "source_title": "ELIQUIS (apixaban) FDA Prescribing Information",
+  "source_version": "FDA label",
+  "source_url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/202155s012lbl.pdf",
+  "clause_provenance": {
+   "af_dosing": "FDA label 2.1",
+   "vte_dosing": "FDA label 2.2-2.4",
+   "interactions": "FDA label 7",
+   "hepatic": "FDA label 8.7",
+   "contraindications": "FDA label 4",
+   "periprocedural": "FDA label 2.5"
+  }
+ },
+ "endocrinology_xl": {
+  "criterion_id": "endocrinology_xl",
+  "task_class": "B",
+  "module_version": "ada-ata-endocrine-xl-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "ADA Standards of Care 2025 Sec 2 (Diagnosis & Classification); ATA hypo/hyperthyroidism guidelines; standard endocrine practice"
+  ],
+  "authoring_source": "original paraphrase: ADA/ATA thresholds (facts) + endocrine applicability knowledge across a frozen 7-task inventory (no guideline prose reproduced); naturally >1 APC page",
+  "authoring_section_index": null,
+  "module_file": "specialists/endocrinology_xl.txt",
+  "sha256": "bf582e3a162ba3258855285671c6650e7f235aa0e9e3381aca98ec3e6fb2fb9f",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 1192,
+  "required_variables": [
+   "hba1c",
+   "fasting_glucose",
+   "ogtt_2h",
+   "random_glucose",
+   "a1c_confounders",
+   "tsh",
+   "free_t4"
+  ],
+  "output_labels": [
+   "confirmed",
+   "repeat_confirmation_required",
+   "use_plasma_glucose_not_a1c",
+   "not_diabetes",
+   "insufficient_or_discordant"
+  ],
+  "specialty": "endocrinology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "ADA Standards of Care 2025 (Diagnosis) + ATA thyroid guidelines",
+  "source_version": "ADA Standards of Care 2025 / ATA",
+  "source_url": "https://diabetesjournals.org/care/article/48/Supplement_1/S27/157566",
+  "clause_provenance": {
+   "diabetes_thresholds": "ADA 2025 Sec2 Dx",
+   "confirmation": "ADA 2025 confirmation",
+   "a1c_reliability": "ADA 2025 A1c limitations",
+   "pregnancy": "ADA 2025 GDM",
+   "thyroid": "ATA hypo/hyper",
+   "non_thyroidal_illness": "standard practice",
+   "medication_interference": "standard practice"
+  }
+ },
+ "ada_diabetes": {
+  "criterion_id": "ada_diabetes",
+  "task_class": "B",
+  "module_version": "ada-diagnosis-applicability-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "ADA Standards of Care, Diagnosis & Classification of Diabetes"
+  ],
+  "authoring_source": "original paraphrase of published ADA diagnostic thresholds + A1c-reliability confounders (facts; no ADA prose reproduced). RUN BLOCKED on extended extractor + adjudicated gold (PI/annotation).",
+  "authoring_section_index": null,
+  "module_file": "type_b/ada_diabetes.txt",
+  "sha256": "bd408ba85ac87241c6d2e2756d984002ef17d6a0ebce76f5dcfc86ed32a87de7",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 517,
+  "required_variables": [
+   "hba1c",
+   "fasting_glucose",
+   "ogtt_2h",
+   "random_glucose",
+   "a1c_confounders"
+  ],
+  "output_labels": [
+   "confirmed",
+   "repeat_confirmation_required",
+   "use_plasma_glucose_not_a1c",
+   "not_diabetes",
+   "insufficient_or_discordant"
+  ],
+  "specialty": "endocrinology",
+  "expected_cacheable_blocks": 0,
+  "source_title": "ADA Standards of Care in Diabetes \u2014 Diagnosis & Classification",
+  "source_version": "ADA Standards of Care",
+  "source_url": "https://diabetesjournals.org/care",
+  "clause_provenance": {
+   "thresholds": "ADA Std of Care Dx table",
+   "confirmation": "ADA confirmation rule",
+   "a1c_reliability": "ADA A1c limitations"
+  }
+ },
+ "aki_kdigo_expert": {
+  "criterion_id": "aki_kdigo_expert",
+  "task_class": "B",
+  "module_version": "kdigo-2012-aki-expert-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "KDIGO 2012 AKI Guideline, Section 2 (Definition, Staging, Risk Assessment) + standard AKI management knowledge"
+  ],
+  "authoring_source": "original paraphrase: KDIGO-2012 creatinine thresholds (facts) + comprehensive nephrology AKI expert knowledge (no guideline prose reproduced)",
+  "authoring_section_index": null,
+  "module_file": "type_b/aki_kdigo_expert.txt",
+  "sha256": "ac4fb2834739aae8f529293fdd4412f5970db88fc4afccc57115bfa0df81fd51",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 1088,
+  "required_variables": [
+   "serum_creatinine"
+  ],
+  "output_labels": [
+   "no_aki",
+   "stage_1",
+   "stage_2",
+   "stage_3",
+   "baseline_or_window_insufficient"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury",
+  "source_version": "KDIGO 2012 (final)",
+  "source_url": "https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf",
+  "clause_provenance": {
+   "definition": "KDIGO 2012 Rec 2.1.1",
+   "staging": "KDIGO 2012 Section 2.2 table",
+   "risk_assessment": "KDIGO 2012 Section 2.3 (susceptibilities/exposures)",
+   "management_rrt": "standard AKI management (context, not a staging clause)"
+  }
+ },
+ "nephro_aki_xl": {
+  "criterion_id": "nephro_aki_xl",
+  "task_class": "B",
+  "module_version": "kdigo-2012-nephro-aki-xl-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "KDIGO 2012 AKI Guideline, Sections 2-5 (Definition, Staging, Risk, Prevention, RRT) + comprehensive nephrology AKI practice knowledge"
+  ],
+  "authoring_source": "original paraphrase: KDIGO-2012 creatinine thresholds (facts) + comprehensive nephrology AKI specialist compendium (no guideline prose reproduced); >=2 APC pages so guideline-cache reuse is measurable and matches a high-recall RAG token budget",
+  "authoring_section_index": null,
+  "module_file": "type_b/nephro_aki_xl.txt",
+  "sha256": "9db3bad974f8e1dd6a45e364b4b6e822e87af48aa00e51b6909bb55bdec2f844",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 2104,
+  "required_variables": [
+   "serum_creatinine"
+  ],
+  "output_labels": [
+   "no_aki",
+   "stage_1",
+   "stage_2",
+   "stage_3",
+   "baseline_or_window_insufficient"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury",
+  "source_version": "KDIGO 2012 (final)",
+  "source_url": "https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf",
+  "clause_provenance": {
+   "definition": "KDIGO 2012 Rec 2.1.1",
+   "staging": "KDIGO 2012 Section 2.2 table",
+   "risk_assessment": "KDIGO 2012 Section 2.3",
+   "prevention": "KDIGO 2012 Section 3",
+   "rrt": "KDIGO 2012 Section 5 (context, not a staging clause)",
+   "differential_workup_management": "standard nephrology practice (context)"
+  }
+ },
+ "aki_kdigo": {
+  "criterion_id": "aki_kdigo",
+  "task_class": "B",
+  "module_version": "kdigo-2012-creatinine-summary-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "KDIGO 2012 Clinical Practice Guideline for AKI, \u00a72.1 Definition & Staging"
+  ],
+  "authoring_source": "hand-authored summary of KDIGO 2012 \u00a72.1 (creatinine limbs)",
+  "authoring_section_index": null,
+  "module_file": "type_b/aki_kdigo.txt",
+  "sha256": "b9eaff67110ed5d1b2062f26b371d434f9835f3eabd94b6435cc3602bdfa9f6a",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 238,
+  "required_variables": [
+   "serum_creatinine"
+  ],
+  "output_labels": [
+   "aki_present_creatinine",
+   "aki_not_demonstrated",
+   "baseline_or_window_insufficient"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 0
+ },
+ "aki_kdigo_cr": {
+  "criterion_id": "aki_kdigo_cr",
+  "task_class": "B",
+  "module_version": "kdigo-2012-creatinine-staging-v1",
+  "source_kind": "curated_from_guideline",
+  "source_citations": [
+   "KDIGO 2012 AKI Guideline, Section 2 (Definition & Staging); Recs 2.1.1, staging table"
+  ],
+  "authoring_source": "original paraphrase of KDIGO-2012 Section 2 creatinine thresholds (no prose reproduced)",
+  "authoring_section_index": null,
+  "module_file": "type_b/aki_kdigo_cr.txt",
+  "sha256": "43cf1181d0dad16779d7c76462fe84e5d2c0e6b2d12a6a442130215d10de6a2f",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 543,
+  "required_variables": [
+   "serum_creatinine"
+  ],
+  "output_labels": [
+   "no_aki",
+   "stage_1",
+   "stage_2",
+   "stage_3",
+   "baseline_or_window_insufficient"
+  ],
+  "specialty": "nephrology",
+  "expected_cacheable_blocks": 0,
+  "source_title": "KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury",
+  "source_version": "KDIGO 2012 (final)",
+  "source_url": "https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf",
+  "clause_provenance": {
+   "aki_definition_48h": "KDIGO 2012 Rec 2.1.1 (creatinine 48h limb)",
+   "aki_definition_7d": "KDIGO 2012 Rec 2.1.1 (creatinine 7d limb)",
+   "baseline": "KDIGO 2012 Section 2.1 (baseline creatinine)",
+   "staging_1_2_3": "KDIGO 2012 Section 2.2 staging table",
+   "discordance_max_stage": "KDIGO 2012 Section 2.2 (highest applicable stage)",
+   "insufficient_abstain": "operational rule (not a guideline clause)"
+  }
+ },
+ "hepatology_full": {
+  "criterion_id": "hepatology_full",
+  "task_class": "B",
+  "module_version": "hepatology-full-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "hepatology distractor-specialty rule summary (K-expansion stress test)"
+  ],
+  "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+  "authoring_section_index": null,
+  "module_file": "specialists/hepatology_full.txt",
+  "sha256": "8638278b595bf2bc856a025c90c03afb7217d917b6a5bc3b6dacf289f518638d",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 138,
+  "required_variables": [],
+  "output_labels": [
+   "hepatocellular",
+   "cholestatic",
+   "synthetic_dysfunction",
+   "hold_hepatotoxic",
+   "insufficient"
+  ],
+  "specialty": "hepatology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "hepatology rule summary",
+  "source_version": "AASLD",
+  "source_url": ""
+ },
+ "critical_care_full": {
+  "criterion_id": "critical_care_full",
+  "task_class": "B",
+  "module_version": "critical_care-full-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "critical_care distractor-specialty rule summary (K-expansion stress test)"
+  ],
+  "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+  "authoring_section_index": null,
+  "module_file": "specialists/critical_care_full.txt",
+  "sha256": "c36f1f7b0cd404c8d72cc8106cbae62da75de1efe2850ad4d9246410bd0f55c0",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 109,
+  "required_variables": [],
+  "output_labels": [
+   "shock_resuscitate",
+   "monitor_clearance",
+   "type_b_metabolic",
+   "insufficient"
+  ],
+  "specialty": "critical_care",
+  "expected_cacheable_blocks": 1,
+  "source_title": "critical_care rule summary",
+  "source_version": "SSC",
+  "source_url": ""
+ },
+ "pulmonology_full": {
+  "criterion_id": "pulmonology_full",
+  "task_class": "B",
+  "module_version": "pulmonology-full-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "pulmonology distractor-specialty rule summary (K-expansion stress test)"
+  ],
+  "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+  "authoring_section_index": null,
+  "module_file": "specialists/pulmonology_full.txt",
+  "sha256": "b2627d5e576d5013dcca1063cbd180c0d55621d7e3b050d6a2bfa34acd5fec42",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 108,
+  "required_variables": [],
+  "output_labels": [
+   "hypoxemic_failure",
+   "hypercapnic_failure",
+   "escalate_support",
+   "insufficient"
+  ],
+  "specialty": "pulmonology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "pulmonology rule summary",
+  "source_version": "ATS",
+  "source_url": ""
+ },
+ "neurology_full": {
+  "criterion_id": "neurology_full",
+  "task_class": "B",
+  "module_version": "neurology-full-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "neurology distractor-specialty rule summary (K-expansion stress test)"
+  ],
+  "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+  "authoring_section_index": null,
+  "module_file": "specialists/neurology_full.txt",
+  "sha256": "184f7a71b710f9f245c9c5236f788c5cefdad152abfc2687084eb4a7bdc65449",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 110,
+  "required_variables": [],
+  "output_labels": [
+   "stroke_pathway",
+   "seizure_management",
+   "monitor_aed",
+   "insufficient"
+  ],
+  "specialty": "neurology",
+  "expected_cacheable_blocks": 1,
+  "source_title": "neurology rule summary",
+  "source_version": "AAN",
+  "source_url": ""
+ },
+ "infectious_disease_full": {
+  "criterion_id": "infectious_disease_full",
+  "task_class": "B",
+  "module_version": "infectious_disease-full-v1",
+  "source_kind": "hand_authored_rule_summary",
+  "source_citations": [
+   "infectious_disease distractor-specialty rule summary (K-expansion stress test)"
+  ],
+  "authoring_source": "hand-authored lightweight distractor-specialty stub owning previously-orphaned labs",
+  "authoring_section_index": null,
+  "module_file": "specialists/infectious_disease_full.txt",
+  "sha256": "2c8b524a1fb665b374818baabfdd914b60af00c1c97c23e43ae0e27f455f7a92",
+  "tokenizer_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "token_count": 99,
+  "required_variables": [],
+  "output_labels": [
+   "empiric_broad",
+   "de_escalate",
+   "source_control",
+   "insufficient"
+  ],
+  "specialty": "infectious_disease",
+  "expected_cacheable_blocks": 1,
+  "source_title": "infectious_disease rule summary",
+  "source_version": "IDSA",
+  "source_url": ""
+ }
+}

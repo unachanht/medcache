@@ -1,0 +1,70 @@
+# Unified end-to-end system-performance run (Engineering end-to-end validation, v1).
+# Single entry: HF_HOME=/data/hf_home .venv/bin/python unified_e2e.py --config configs/unified_qwen3_30b.yaml
+run_name: engineering_e2e_v1_q36
+
+model:
+  id: Qwen/Qwen3.6-35B-A3B   # hybrid gated-DeltaNet MoE (qwen3_5_moe) — needs vLLM (no HF KV surgery)
+  gpu: 6
+  vllm_base_url: http://localhost:8009/v1
+  vllm_served_name: q36
+  backend: vllm
+  greedy: true
+
+# Decode budgets are PROVISIONAL until the calibration gate below passes (see the printed CALIBRATION GATE).
+# Regimes are named honestly: Mono is NOT "equal per call" (it is 1x600), so we do not call the factorized
+# quality run "equal-per-call".
+execution:
+  provisional: false                   # PASSED the calibration gate on 2026-07-14 (n=6, answer-first stopping:
+                                       # Mono completeness 1.0, EqualTotal valid-before-trunc 1.0). Re-validate
+                                       # at cohort scale before the formal run.
+  mono_max_new: 600                    # Mono-Recency / Mono-Compiled: ONE composite call over all K criteria
+  factorized_quality_max_new: 200      # Factorized-Quality: per expert (total cap K x 200 = 800)
+  factorized_equaltotal_max_new: 150   # Factorized-EqualTotal: per expert (total cap K x 150 = 600 == Mono)
+
+# Budgets only guarantee non-truncation; COST is reported from ACTUAL decode tokens + latency, never the cap.
+calibration_gate:
+  mono_completeness_min: 0.95              # >=95% of Mono composite gens emit all K 'criterion: label' lines
+  equaltotal_valid_before_trunc_min: 0.95  # >=95% of EqualTotal expert gens emit a label BEFORE truncation
+  # If EqualTotal still has pre-answer truncation, do NOT keep 600 for "fairness": find the non-truncating
+  # per-expert floor B, then set mono = K*B and factorized_equaltotal = B.
+
+cohort:
+  subjects: 600          # pool to scan
+  min_visits: 10
+  min_tokens: 150000     # full-chart token floor
+  min_active: 2          # patients with >=2 criteria that have SUFFICIENT evidence (lab presence, NOT gold)
+  max_patients: 60       # v1 engineering cohort
+
+criteria: [anion_gap, aki, hba1c, tsh]   # v1 Type-A. Type-B (full KDIGO / ADA / apixaban) added in the formal run.
+task_class: {anion_gap: A, aki: A, hba1c: A, tsh: A}
+
+mono:
+  raw_budget_tokens: 24000   # Mono-Recency baseline context budget (recorded in manifest). NOT the full 150k
+                             # chart -> the row is labelled Mono-Recency, NOT a long-context baseline. Raise
+                             # (or use the vllm backend) to make it a true long-context comparator.
+
+evidence:
+  compiler_budget: 120   # curated window size for the CuratedCard diagnostic only
+
+guideline:
+  # Runtime reads FIXED externalized modules only: data/guideline_modules/manifest.json -> .txt bytes (sha256
+  # verified). Author/refresh them with scripts/build_guideline_modules.py (the ONLY reader of XL /
+  # rule_section_idx). The v1 Type-A modules are hand_authored_rule_summary, ~100-223 tok — FAR below the APC
+  # page (1056 tok) -> expected cacheable_blocks = 0. Do NOT pad to fake an APC gain; small real modules
+  # correctly yield small cache benefit. Real >1056-tok versioned Type-B modules (KDIGO/ADA/apixaban) are the
+  # path to a meaningful APC study.
+  module_root: data/guideline_modules
+
+serving:                 # only used by backend=vllm
+  apc_page: 1056         # measured vLLM block size; modules below this cache 0 blocks (harness warns)
+  apc_states: [off_repeated, on_cold, on_warm]
+  interleave_patients: true    # warm each expert once, then stream N patients with interleaved requests
+
+output:
+  dir: runs
+  seed: 0
+
+rag:                      # Factorized-RAG-Compact (information-matched control)
+  retriever: bm25         # sweep: dense / hybrid / rerank (not yet wired)
+  chunk_tokens: 48
+  token_budget: 256

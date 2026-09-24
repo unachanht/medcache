@@ -1,0 +1,11 @@
+Reference guideline — KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury, §2.1 (Definition;
+serum-creatinine criteria). Acute kidney injury is present when EITHER creatinine limb is met:
+  (a) 48-hour limb: an absolute increase in serum creatinine of at least 0.3 mg/dL occurring within any
+      48-hour interval; OR
+  (b) 7-day limb: an increase in serum creatinine to at least 1.5 times baseline, where baseline is the
+      LOWEST serum creatinine in the preceding 7 days, the rise known or presumed to be within 7 days.
+Evaluate each creatinine value against its own preceding window using the measurement timestamps. If fewer
+than two creatinine values are available, or no value has an eligible baseline within its preceding
+window, the record is insufficient to demonstrate or exclude AKI. Do NOT substitute a whole-record
+peak-to-minimum ratio for the windowed limbs: a rise separated by more than 7 days, or a single isolated
+measurement, does not by itself meet the criteria.

@@ -1,0 +1,13 @@
+run_name: crossmodel_mistral24
+model:
+  id: mistralai/Mistral-Small-24B-Instruct-2501
+  gpu: 0
+  vllm_base_url: http://localhost:8011/v1
+  vllm_served_name: mistral24
+  backend: vllm
+  greedy: true
+guideline:
+  module_root: data/guideline_modules
+output:
+  dir: ../experiment_data/generated
+  seed: 0

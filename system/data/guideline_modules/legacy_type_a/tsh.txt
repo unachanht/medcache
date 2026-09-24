@@ -1,0 +1,10 @@
+## Reference Range And Decision Thresholds
+REFERENCE RANGE AND DECISION THRESHOLDS. The typical adult reference interval is approximately
+0.4–4.0 mIU/L. Classify thyroid status from the MOST RECENT TSH:
+  TSH > 4.0 mIU/L   → HYPOTHYROIDISM (underactive thyroid)
+  TSH < 0.4 mIU/L   → HYPERTHYROIDISM (overactive thyroid)
+  TSH 0.4–4.0 mIU/L → NORMAL (euthyroid)
+These bands are the operative rule. The key relationship to hold firmly: a HIGH TSH means an UNDERactive
+thyroid (hypothyroid — the pituitary is shouting at a failing gland), and a LOW TSH means an OVERactive
+thyroid (hyperthyroid — excess hormone has silenced the pituitary). The relationship is INVERSE, which is
+the most common point of confusion.

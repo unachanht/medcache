@@ -1,0 +1,26 @@
+Nephrology reference for acute kidney injury (KDIGO 2012 definition & staging, with the surrounding specialist context). SCOPE: definition and staging read SERUM CREATININE only; when a determination would require urine output, body weight, anuria duration, renal-replacement-therapy status, or pediatric eGFR that are not in the supplied evidence, abstain and note a higher stage cannot be excluded.
+
+DEFINITION (either creatinine limb qualifies):
+  - 48-hour limb: serum creatinine rises by at least 0.3 mg/dL (26.5 umol/L) within any 48-hour interval.
+  - 7-day limb: serum creatinine reaches at least 1.5 times a baseline known or presumed within 7 days.
+Baseline: the lowest serum creatinine in the preceding 7 days; if none exists in that window the baseline is unestablished and the record is insufficient.
+
+STAGING (assign the HIGHEST stage whose condition holds):
+  - Stage 1: 1.5-1.9x baseline, or an absolute rise of at least 0.3 mg/dL within 48 hours.
+  - Stage 2: 2.0-2.9x baseline.
+  - Stage 3: at least 3.0x baseline; or an absolute creatinine of at least 4.0 mg/dL (353.6 umol/L) with an acute rise. (Renal replacement therapy also defines Stage 3 clinically, but RRT status is not read by this creatinine module.)
+When creatinine- and urine-output-based stages differ, take the higher; reading creatinine only, if urine data are absent, report the creatinine stage and flag it may be raised. Units: convert to mg/dL before comparison (umol/L divided by 88.4). Timing: compare each value to earlier ones by timestamp; a rise separated by more than 7 days, or a single isolated value, does not by itself qualify. Insufficient evidence: fewer than two creatinine values, or none with an eligible 7-day baseline -> abstain.
+
+SUSCEPTIBILITIES AND EXPOSURES (context for interpreting a rise): risk is higher with pre-existing chronic kidney disease, older age, diabetes, heart failure, liver disease, volume depletion or hypotension, sepsis, and recent major surgery. Precipitating exposures include nephrotoxic drugs (NSAIDs; ACE inhibitors or ARBs, especially with volume depletion; aminoglycosides; amphotericin; calcineurin inhibitors), iodinated contrast, and ischemic insults from shock or hemorrhage. A rise in the presence of these factors raises the probability that the change is true AKI rather than measurement noise.
+
+INTERPRETATION PITFALLS (a creatinine change that is NOT AKI): drugs that block tubular creatinine secretion (trimethoprim, cimetidine) or assay interference (some cephalosporins, ketoacidosis) can raise measured creatinine without a true fall in filtration; changes in muscle mass or hydration shift baseline. Consider these before attributing a small isolated change to AKI.
+
+EVALUATION once AKI is identified: assess volume status and hemodynamics, review the medication list for nephrotoxins and renally cleared drugs, exclude urinary obstruction, and consider urinalysis and renal imaging when the cause is unclear. Distinguish prerenal (volume-responsive), intrinsic (acute tubular injury, interstitial nephritis, glomerular disease), and postrenal (obstructive) mechanisms.
+
+STAGE-BASED MANAGEMENT (specialist action context, not part of the label): at any stage, stop or dose-adjust nephrotoxins, optimize volume status and perfusion pressure, treat the underlying cause, and avoid further insults such as contrast when feasible. Monitor serial creatinine, urine output, and electrolytes; treat hyperkalemia, metabolic acidosis, and volume overload. Adjust renally cleared medications to current function. Escalate to nephrology as function worsens or the cause is unclear.
+
+RENAL REPLACEMENT THERAPY (Stage 3 territory): consider RRT for life-threatening complications refractory to medical management -- severe or refractory hyperkalemia, severe metabolic acidosis, diuretic-resistant volume overload, and symptomatic uremia. The decision is clinical, based on trajectory and complications, not a single threshold.
+
+PREVENTION in at-risk patients: maintain euvolemia and adequate renal perfusion, avoid or minimize nephrotoxins and iodinated contrast when alternatives exist, use the lowest effective contrast volume and hold competing nephrotoxins around the exposure, review and adjust renally cleared drugs to current function, correct volume depletion before diuretics, and recheck creatinine after any high-risk exposure. Early recognition of a rising trend allows removal of the insult before higher stages develop, and serial monitoring should intensify whenever a susceptibility and an exposure coincide.
+
+PEDIATRICS: pediatric staging adds an eGFR-based Stage 3 for children and adolescents and is out of scope for this adult creatinine module; abstain if pediatric-specific staging is required.

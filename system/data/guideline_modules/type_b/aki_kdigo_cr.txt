@@ -1,0 +1,27 @@
+Reference: KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury, Section 2 (definition and
+staging), serum-creatinine limbs only. When a determination would need urine output, body weight, anuria
+duration, renal-replacement-therapy details, or pediatric eGFR that are not in the supplied evidence, do
+not guess: abstain and note that a higher stage cannot be excluded.
+
+Detecting AKI (either creatinine limb qualifies):
+  - 48-hour limb: serum creatinine increases by at least 0.3 mg/dL (26.5 umol/L) over any interval of 48
+    hours or less.
+  - 7-day limb: serum creatinine reaches at least 1.5 times a baseline known or presumed to lie within the
+    preceding 7 days.
+Baseline: the lowest serum creatinine measured in the 7 days before the value being assessed; if none
+exists in that window, the baseline is unestablished and the record is insufficient.
+
+Staging (assign the HIGHEST stage whose condition holds):
+  - Stage 1: 1.5 to 1.9 times baseline, or an absolute rise of at least 0.3 mg/dL within 48 hours.
+  - Stage 2: 2.0 to 2.9 times baseline.
+  - Stage 3: at least 3.0 times baseline; or an absolute creatinine of at least 4.0 mg/dL (353.6 umol/L)
+    with an acute rise. (Renal replacement therapy also defines Stage 3 clinically, but RRT status is NOT
+    read by this creatinine module — if it could change the stage, abstain rather than assume.)
+
+Discordance: if a creatinine-based stage and a urine-output-based stage differ, take the higher. Reading
+creatinine only, if urine-output data are absent, report the creatinine stage and flag that it could be
+raised. Units: convert to mg/dL before comparison (umol/L divided by 88.4). Timing: compare each value to
+earlier ones by timestamp; a rise separated by more than 7 days, or a single isolated value with no
+eligible baseline, does not by itself qualify. Insufficient evidence: with fewer than two creatinine
+values, or none with an eligible 7-day baseline, abstain rather than assign a stage. Pediatric staging
+(which adds an eGFR-based Stage 3 for children and adolescents) is out of scope for this adult module.

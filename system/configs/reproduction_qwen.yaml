@@ -1,0 +1,54 @@
+# Default configuration for the paper reproduction scripts.
+# Start an OpenAI-compatible vLLM server with the same model name and URL.
+run_name: medcache_reproduction_qwen36
+
+model:
+  id: Qwen/Qwen3.6-35B-A3B
+  gpu: 0
+  backend: vllm
+  vllm_base_url: http://localhost:8000/v1
+  vllm_served_name: qwen36
+  greedy: true
+
+execution:
+  provisional: false
+  mono_max_new: 600
+  factorized_quality_max_new: 200
+  factorized_equaltotal_max_new: 150
+
+cohort:
+  subjects: 600
+  min_visits: 8
+  min_tokens: 150000
+  min_active: 2
+  max_patients: 60
+
+criteria: [anion_gap, aki, hba1c, tsh]
+task_class:
+  anion_gap: A
+  aki: A
+  hba1c: A
+  tsh: A
+
+mono:
+  raw_budget_tokens: 24000
+
+evidence:
+  compiler_budget: 120
+
+guideline:
+  module_root: data/guideline_modules
+
+serving:
+  apc_page: 1056
+  apc_states: [off_repeated, on_cold, on_warm]
+  interleave_patients: true
+
+output:
+  dir: ../experiment_data/generated
+  seed: 0
+
+rag:
+  retriever: bm25
+  chunk_tokens: 48
+  token_budget: 256

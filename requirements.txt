@@ -1,0 +1,12 @@
+accelerate>=1.2
+numpy>=1.26
+openai>=1.50
+pandas>=2.2
+pyarrow>=16
+PyYAML>=6.0
+rank-bm25>=0.2.2
+torch>=2.5
+transformers>=4.48
+
+# vLLM is installed separately on the serving host because its version must
+# match the CUDA and PyTorch stack.
