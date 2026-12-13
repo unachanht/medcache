@@ -7,7 +7,7 @@ supporting_atom_ids / supporting_guideline_ids / required_specialties / specialt
 MODEL-authored (NOT clinician gold) — `verify_mcq.py` filters for grounded/necessary items, and a small
 clinician-verified subset calibrates reliability. Writes annotations/gen/patient_<sid>.generated.json.
 
-Run:  HF_HOME=/data/hf_home .venv/bin/python scripts/build_mcq.py --config configs/unified_qwen36_vllm.yaml --n 100
+Run:  python scripts/build_mcq.py --config configs/unified_qwen36_vllm.yaml --n 100
 """
 from __future__ import annotations
 

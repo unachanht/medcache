@@ -3,6 +3,8 @@
 /private_data/
 /restricted/
 /outputs/
+/output/
+/tmp/
 /annotations/
 /experiment_data/
 /system/annotations/

@@ -8,7 +8,7 @@ Data: set MIMIC_DATA to the MIMIC-IV 3.1 hosp directory containing labevents, d_
 and admissions. labevents is sorted by subject_id, so we do a BOUNDED early-stop scan
 (stop once n long-stay admissions are fully covered) rather than reading the whole file.
 
-CLI:  .venv/bin/python mimic_loader.py --inspect
+CLI:  python mimic_loader.py --inspect
 """
 
 from __future__ import annotations

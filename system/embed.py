@@ -8,7 +8,7 @@ BGE recipe: CLS-token pooling + L2 normalize; QUERIES (not documents) get the re
 Cosine similarity = dot product of normalized vectors. Embeddings are cached by text to avoid recompute
 across the many retrievals a memory store performs.
 
-Self-test:  HF_HOME=/data/hf_home python embed.py
+Self-test:  python embed.py
 """
 from __future__ import annotations
 

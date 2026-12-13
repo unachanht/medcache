@@ -14,8 +14,8 @@ Concept coverage differs from MIMIC because eICU is ICU-only: HbA1c is absent en
 about 20% of stays, so endocrinology never activates and the replication covers the three specialties eICU
 supports (nephrology, cardiology, hematology). Owners are balanced so no specialty dominates.
 
-Run: HF_HOME=/data/hf_home MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> \
-       .venv/bin/python scripts/eicu_routing_bench.py --config configs/qwen36_8013.yaml --stays 120
+Run: MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> \
+       python scripts/eicu_routing_bench.py --config configs/reproduction_qwen.yaml --stays 120
 """
 from __future__ import annotations
 import argparse, json, os, random, re, sys, threading, time

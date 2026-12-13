@@ -77,7 +77,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--benchmark",
-        default="annotations/benchmark_100.json",
+        default="annotations/benchmark.json",
     )
     parser.add_argument("--subjects", type=int, default=1)
     parser.add_argument("--min-visits", type=int, default=1)

@@ -1,6 +1,6 @@
 # Constructing LEMMA-Bench from MIMIC
 
-This repository releases the **record extraction, cleaning, evidence assembly, question construction, and filtering code** from `medcache-org` as the independent `lemma_bench` package. It runs from this repository without the original experiment repository.
+This repository releases the **record extraction, cleaning, evidence assembly, question construction, and filtering code** as the independent `lemma_bench` package. It runs from this repository alone.
 
 **Patient records are extracted from MIMIC, not distributed with this repository.** Raw tables, extracted histories, evidence atoms, patient-linked questions, annotations, and generated model outputs remain local. The paper uses MIMIC-IV **3.1** hospital records; discharge summaries and radiology reports come from MIMIC-IV-Note **2.2**.
 
@@ -82,12 +82,12 @@ Explicit IDs replace the automatic `n`/`pool` selection; all must meet the admis
 
 The original authoring prompts and nine patient-independent guideline modules are included. The modules are curated summaries/paraphrases with their original version metadata and SHA-256 hashes; they are not patient records or complete clinical guideline publications.
 
-Use a local or otherwise authorized OpenAI-compatible endpoint permitted for your data. The following assumes your endpoint already serves the paper's Qwen 3.6-35B-A3B model under the name `q36c`:
+Use a local or otherwise authorized OpenAI-compatible endpoint permitted for your data. The following assumes your endpoint already serves the paper's Qwen 3.6-35B-A3B model under the name `qwen36`:
 
 ```bash
 python -m lemma_bench generate \
   --records outputs/lemma/records \
-  --base-url http://localhost:8011/v1 --model q36c --seed 0 \
+  --base-url http://localhost:8000/v1 --model qwen36 --seed 0 \
   --out outputs/lemma/candidates
 ```
 
@@ -102,7 +102,7 @@ Generation can return fewer than five valid candidates per patient. The manifest
 ```bash
 python -m lemma_bench verify \
   --candidates outputs/lemma/candidates \
-  --base-url http://localhost:8011/v1 --model q36c --seed 0 \
+  --base-url http://localhost:8000/v1 --model qwen36 --seed 0 \
   --out outputs/lemma/verified
 
 python -m lemma_bench validate \
@@ -124,14 +124,14 @@ The output contains `benchmark.json` and `verification_report.json`. Automatic f
 
 The original frozen bundle contains 474 generated candidates, with 2 structural, 207 grounding, and 77 record-necessity rejections, leaving **188 questions from 91 patients**: 82 retrieval, 46 cross-time, and 60 cross-specialty questions.
 
-**Re-running a generator is a reconstruction, not a guarantee of the same questions or scores.** Exact-question reproduction requires the authorized frozen `annotations/benchmark_100.json` and its associated evidence atoms under `annotations/gen/`, as well as the matching MIMIC data. Those patient-derived artifacts are deliberately not copied into this public repository; obtain them through an authorized controlled-access distribution from the authors. This repository does not provide a public download or promise access approval.
+**Re-running a generator is a reconstruction, not a guarantee of the same questions or scores.** Exact-question reproduction requires the authorized frozen `annotations/benchmark.json` and its associated evidence atoms under `annotations/gen/`, as well as the matching MIMIC data. Those patient-derived artifacts are deliberately not copied into this public repository; obtain them through an authorized controlled-access distribution from the authors. This repository does not provide a public download or promise access approval.
 
 If you already hold that bundle, validate it directly without copying it into the repository:
 
 ```bash
 python -m lemma_bench validate \
   --records /secure/path/annotations/gen --record-format generated \
-  --benchmark /secure/path/annotations/benchmark_100.json \
+  --benchmark /secure/path/annotations/benchmark.json \
   --check-paper-counts
 ```
 

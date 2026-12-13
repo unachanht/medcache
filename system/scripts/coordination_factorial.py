@@ -166,7 +166,7 @@ def main():
         for specialty in SM.SPECIALTIES
     }
     benchmark = json.loads(
-        (REPO / "annotations/benchmark_100.json").read_text()
+        (REPO / "annotations/benchmark.json").read_text()
     )["benchmark"]
     cross = [item for item in benchmark if item.get("cross_specialty")]
     wanted = {item["patient_id"] for item in cross}

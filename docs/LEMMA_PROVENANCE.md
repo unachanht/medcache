@@ -1,6 +1,6 @@
 # LEMMA-Bench construction code provenance
 
-The public code was extracted and adapted from the author's local `medcache-org` repository. No patient records, cached cohorts, completed annotations, generated questions, or experiment outputs were copied.
+The public code was extracted and adapted from the authors' internal research repository. No patient records, cached cohorts, completed annotations, generated questions, or experiment outputs were copied.
 
 | Released component | Original source | Adaptation |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The public code was extracted and adapted from the author's local `medcache-org`
 | `lemma_bench/questions.py` | `scripts/build_mcq.py`, `scripts/verify_mcq.py`, `scripts/design_cells.py: category` | Standalone HTTP backend; original authoring sequence and filter stages; explicit failures, stable shuffling, validation and provenance |
 | `lemma_bench/guidelines/` | `data/guideline_modules/specialists/*_full.txt` and selected manifest entries | Copy only the nine required patient-independent modules; preserve content bytes and hashes; make manifest paths local |
 
-The new CLI replaces private absolute paths and the original scripts' imports of unrelated model/evaluation modules. Record preparation needs only pandas; generation and verification additionally need an available, authorized model endpoint. Nothing is imported from `medcache-org` at runtime.
+The new CLI replaces private absolute paths and the original scripts' imports of unrelated model/evaluation modules. Record preparation needs only pandas; generation and verification additionally need an available, authorized model endpoint. Nothing outside this repository is imported at runtime.
 
 ## Deliberate differences from the original scripts
 

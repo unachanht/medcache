@@ -22,7 +22,7 @@ For the paper evaluation adapters, retain the original compressed files:
 - `MIMIC_DATA`: `admissions.csv.gz`, `d_labitems.csv.gz`, `labevents.csv.gz`, `prescriptions.csv.gz` in the MIMIC-IV `hosp/` directory.
 - `MIMIC_NOTE_DATA`: `radiology.csv.gz` and `discharge.csv.gz` in the MIMIC-IV-Note `note/` directory.
 
-Exact-question evaluation additionally requires the authorized frozen annotation bundle, including `benchmark_100.json` and `gen/patient_*.generated.json` with the matching evidence atoms. Place it locally at `experiment_data/restricted/mimic/annotations/`, then run:
+Exact-question evaluation additionally requires the authorized frozen annotation bundle, including `benchmark.json` and `gen/patient_*.generated.json` with the matching evidence atoms. Place it locally at `experiment_data/restricted/mimic/annotations/`, then run:
 
 ```bash
 bash experiments/prepare_local_data.sh
@@ -35,6 +35,8 @@ Copy `.env.example` to `.env` and set the dataset paths. The experiment recipes 
 ## Configure the model
 
 The default configuration is `system/configs/reproduction_qwen.yaml`. It specifies the paper backbone, the served model name `qwen36`, and an OpenAI-compatible endpoint at `http://localhost:8000/v1`. Install a compatible vLLM build on your serving machine separately and start that model with prefix caching enabled. Configure device placement and tensor parallelism for your hardware; vLLM is not installed by `requirements.txt`.
+
+On a new machine, two things commonly stop the first run. The evaluation client counts tokens with the backbone tokenizer and only looks in the local Hugging Face cache: set `MEDCACHE_ALLOW_TOKENIZER_DOWNLOAD=1` to let it download, or `MEDCACHE_TOKENIZER` to a local tokenizer directory. Each driver also waits for the model server to answer before starting, up to `MEDCACHE_SERVER_WAIT_SECONDS` (default 900), and then exits with an error naming the endpoint.
 
 Keep the model identifier, served name, and endpoint synchronized with the configuration. The learned owner gate also loads the configured backbone locally for frozen query embeddings; `EMBED_GPU=0` selects that GPU. `MEDCACHE_EMBED_MODEL` can override the embedding backbone for a separately reported experiment.
 
@@ -58,7 +60,7 @@ Results and caches go under the ignored `experiment_data/` directory. `MEDCACHE_
 
 ## Source and reproduction scope
 
-The implementation was imported from the author's `medcache-org/supplementary_material/medcache_code` snapshot. Only Python source, shell recipes, model configurations, and patient-independent guideline modules were brought over. The source snapshot's datasets, caches, Git history, and reported outputs were excluded.
+The implementation was imported from the authors' internal snapshot of the paper code. Only Python source, shell recipes, model configurations, and patient-independent guideline modules were brought over. The source snapshot's datasets, caches, Git history, and reported outputs were excluded.
 
 Release adaptations:
 

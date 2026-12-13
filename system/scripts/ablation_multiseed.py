@@ -9,7 +9,7 @@ Ablations (toggle ONE component off the full pipeline):
 
 Multi-seed: Full is re-run over --seeds (gate 5-fold CV shuffle differs per seed) -> mean +/- sd + per-item CI.
 
-Run: HF_HOME=/data/hf_home MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> .venv/bin/python scripts/ablation_multiseed.py \
+Run: MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> python scripts/ablation_multiseed.py \
        --config configs/unified_qwen36_vllm.yaml --workers 10 --seeds 0,1,2
 """
 from __future__ import annotations
@@ -145,7 +145,7 @@ def build_cohort(cfg, args):
             if q["kind"] == "local":
                 if m.get("owner") in SM.SPECIALTIES:      # clean routing_bench item: explicit annotation-free owner label
                     q["primary"] = m["owner"]; retr.append((sid, q))
-                else:                                      # legacy benchmark_100: infer owner from supporting atoms
+                else:                                      # legacy benchmark format: infer owner from supporting atoms
                     opa = [o for a in m.get("supporting_atom_ids", []) for o in atom_owners(atom_text.get(sid, {}).get(a, ""))]
                     if opa:
                         q["primary"] = Counter(opa).most_common(1)[0][0]; retr.append((sid, q))
@@ -195,7 +195,7 @@ def run_system(be_factory, P_by, QS, abl, workers):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True); ap.add_argument("--benchmark", default="annotations/benchmark_100.json")
+    ap.add_argument("--config", required=True); ap.add_argument("--benchmark", default="annotations/benchmark.json")
     ap.add_argument("--pool", type=int, default=160); ap.add_argument("--min-visits", type=int, default=8)
     ap.add_argument("--workers", type=int, default=10); ap.add_argument("--seeds", default="0,1,2")
     ap.add_argument("--mode", default="both", choices=["both", "ablation", "multiseed"])

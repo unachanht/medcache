@@ -60,7 +60,7 @@ def main():
     atom_text = {}
     for f in glob.glob(str(REPO / "annotations/gen/patient_*.generated.json")):
         d = json.loads(Path(f).read_text()); atom_text[d["patient_id"]] = {a["id"]: a["text"] for a in d["atoms"]}
-    bench = json.loads((REPO / "annotations/benchmark_100.json").read_text())["benchmark"]
+    bench = json.loads((REPO / "annotations/benchmark.json").read_text())["benchmark"]
     retr = [m for m in bench if not m.get("cross_specialty")]
     want = {m["patient_id"] for m in retr}
 

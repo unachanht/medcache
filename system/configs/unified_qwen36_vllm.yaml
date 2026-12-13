@@ -1,5 +1,5 @@
 # Unified end-to-end system-performance run (Engineering end-to-end validation, v1).
-# Single entry: HF_HOME=/data/hf_home .venv/bin/python unified_e2e.py --config configs/unified_qwen3_30b.yaml
+# Pass to an evaluation driver with: --config configs/unified_qwen36_vllm.yaml
 run_name: engineering_e2e_v1_q36
 
 model:

@@ -12,8 +12,8 @@ MEASURED REALITY (vLLM 0.25, 2026-07-14): this build does NOT populate `usage.pr
 TTFT / latency, and require proper warm-up (discard the first calls) + guideline modules large enough that
 prefill dominates (small ~200-tok modules prefill in <100ms cached or fresh -> no measurable APC saving).
 
-Requires a running server (see EXPERIMENT_PLAN step 1):
-  CUDA_VISIBLE_DEVICES=<gpu> HF_HOME=/data/hf_home vllm serve <model> \
+Requires a running server (see docs/PAPER_SYSTEM.md):
+  CUDA_VISIBLE_DEVICES=<gpu> vllm serve <model> \
     --served-model-name <name> --enable-prefix-caching --port <port> --gpu-memory-utilization 0.55 \
     --max-model-len 16384 --trust-remote-code
 """

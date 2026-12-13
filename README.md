@@ -8,6 +8,8 @@ University of Michigan, Ann Arbor
 
 \*Equal contribution
 
+**Paper:** to appear at AAAI-27. Extended version with appendix: [arXiv:2608.29528](https://arxiv.org/abs/2608.29528)
+
 MedCache is a hybrid memory framework for clinical agents that reason over patient histories spanning multiple visits and specialties. It maintains a temporally valid patient state, organizes evidence into overlapping specialty memories, routes queries to the relevant evidence owners, and adaptively invokes a single reader or coordinated specialists.
 
 This repository releases the **LEMMA-Bench construction and record-cleaning code**, alongside the MedCache memory and reasoning package. Start with the [MIMIC data-access and construction guide](docs/LEMMA_BENCH.md). Patient records and patient-derived annotations are not included.
@@ -38,7 +40,7 @@ flowchart LR
 ```
 
 1. **Memory construction and updates:** normalize clinical facts, track temporal validity, retain clinically relevant trajectories, and organize evidence into overlapping specialty views with shared source identifiers.
-2. **Query-time execution:** select evidence owners, assemble deduplicated evidence, and choose the appropriate reasoning path. Stable guideline prefixes support reuse through prefix caching. In the paper, verification checks the generated answer and records agreement or a review flag without rewriting it.
+2. **Query-time execution:** select evidence owners, assemble deduplicated evidence, and choose the appropriate reasoning path. Stable guideline prefixes support reuse through prefix caching. In the paper, verification checks the generated answer and records agreement or a review flag without rewriting it. In this release the verification utilities are in [`system/pipeline/verifier.py`](system/pipeline/verifier.py); the evaluation drivers score the reader or coordinator answer directly and do not run a post-answer verification pass.
 
 ## LEMMA-Bench
 
@@ -80,15 +82,15 @@ python -m lemma_bench prepare --n 100 --pool 160 --min-visits 8
 
 This selects patients with at least eight admissions and writes cleaned records, evidence atoms, authoring templates, and a construction manifest under `outputs/lemma/records/`. That directory and all generated patient artifacts are excluded from Git. Record preparation requires no model server.
 
-With an authorized local model endpoint serving the paper backbone as `q36c`:
+With an authorized local model endpoint serving the paper backbone as `qwen36`:
 
 ```bash
-python -m lemma_bench generate --base-url http://localhost:8011/v1 --model q36c
-python -m lemma_bench verify --base-url http://localhost:8011/v1 --model q36c
+python -m lemma_bench generate --base-url http://localhost:8000/v1 --model qwen36
+python -m lemma_bench verify --base-url http://localhost:8000/v1 --model qwen36
 python -m lemma_bench validate
 ```
 
-See the [full construction guide](docs/LEMMA_BENCH.md) for exact filenames, extraction rules, output schemas, review steps, and using an authorized frozen annotation bundle. See [code provenance](docs/LEMMA_PROVENANCE.md) for the source files brought over from `medcache-org` and portability changes.
+See the [full construction guide](docs/LEMMA_BENCH.md) for exact filenames, extraction rules, output schemas, review steps, and using an authorized frozen annotation bundle. See [code provenance](docs/LEMMA_PROVENANCE.md) for how the construction code maps to the original research scripts and what was changed for portability.
 
 **Rebuilding candidates does not guarantee the exact 188 questions.** Exact-question reproduction requires the frozen patient-derived benchmark and its associated atoms through authorized access. The public code validates those artifacts locally; it does not redistribute them. The paper-system evaluation entry points are included under `system/` and `experiments/`; see the [paper-system setup guide](docs/PAPER_SYSTEM.md).
 
@@ -152,15 +154,21 @@ bash experiments/01_main_results.sh
 | [`docs/PAPER_SYSTEM.md`](docs/PAPER_SYSTEM.md) | Paper-system setup, source provenance, and reproduction limits |
 | [`tests/`](tests/) | Checks using invented records; no patient data |
 
+## License
+
+The code and the hand-authored guideline modules in this repository are released under the [MIT License](LICENSE). The license does not cover MIMIC-IV, eICU-CRD, or any other patient-derived data, which are not distributed here and remain subject to their own data use agreements.
+
 ## Citation
 
-If you use this work, please cite the manuscript. The entry below includes the supplied title and authors; publication details and an arXiv identifier can be added when available.
+If you use this work, please cite the paper:
 
 ```bibtex
-@misc{chan_medcache,
-  title  = {{MedCache}: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents},
-  author = {Chan, Hei Ting (Una) and Wu, Chenwei and Liu, Xueshen and
-            Zheng, Boyuan and Shen, Liyue and Chen, Jiasi and Mao, Z. Morley},
-  note   = {Manuscript}
+@inproceedings{chan2027medcache,
+  title     = {{MedCache}: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents},
+  author    = {Chan, Hei Ting (Una) and Wu, Chenwei and Liu, Xueshen and
+               Zheng, Boyuan and Shen, Liyue and Chen, Jiasi and Mao, Z. Morley},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  note      = {Extended version: arXiv:2608.29528}
 }
 ```

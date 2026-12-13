@@ -22,7 +22,7 @@ Times in eICU are integer OFFSETS in minutes from unit admission (de-identified)
 Data: download eICU-CRD 2.0 from PhysioNet; point --data or EICU_DATA at the
 directory containing the *.csv.gz files.
 
-Validate the schema against the real files:  .venv/bin/python eicu_loader.py --inspect [--data DIR]
+Validate the schema against the real files:  python eicu_loader.py --inspect [--data DIR]
 """
 
 from __future__ import annotations

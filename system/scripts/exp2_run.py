@@ -3,7 +3,7 @@ modules as expert knowledge. Reuses the FROZEN answer() + systems from mas_facto
 separation honored: Central-Full reads the RAW record (labs+meds+notes); Central-Curated / Shared / Distributed
 / Hybrid / KnowledgeUnion read the atomized validity memory. Cross-specialty MCQs -> the coordination path.
 
-Run:  HF_HOME=/data/hf_home .venv/bin/python scripts/exp2_run.py --config configs/unified_qwen36_vllm.yaml
+Run:  python scripts/exp2_run.py --config configs/unified_qwen36_vllm.yaml
 """
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def full_record(sid, labfacts, presc, notes, t0, tq):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
-    ap.add_argument("--benchmark", default="annotations/benchmark_100.json")
+    ap.add_argument("--benchmark", default="annotations/benchmark.json")
     ap.add_argument("--pool", type=int, default=160)
     ap.add_argument("--min-visits", type=int, default=8)
     ap.add_argument("--workers", type=int, default=8)  # per-thread backends -> vLLM batches the answer() calls

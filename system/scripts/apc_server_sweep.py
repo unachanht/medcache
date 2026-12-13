@@ -12,8 +12,8 @@ Rigor (addresses the reviewer):
   * raw per-request records (TTFT, activated module ids) + request/module plan + repro metadata (vLLM build,
     cache-config note, seeds, warm-up count) written to apc_server_sweep_raw.json.
 
-Run: HF_HOME=/data/hf_home python scripts/apc_server_sweep.py \
-       --config configs/qwen36_8013.yaml --patients 100 --seeds 0,1,2
+Run: python scripts/apc_server_sweep.py \
+       --config configs/reproduction_qwen.yaml --patients 100 --seeds 0,1,2
 """
 from __future__ import annotations
 import argparse, json, random, sys, time, urllib.request

@@ -10,7 +10,7 @@ Tasks:
   task1  context = the patient's OWN documents
   task2  context = patient's docs + DISTRACTOR docs from other patients (LongHealth's distraction setting)
 
-Run: HF_HOME=/data/hf_home MEDCACHE_NO_TEMPLATE_KWARGS=? .venv/bin/python scripts/longhealth_eval.py \
+Run: MEDCACHE_NO_TEMPLATE_KWARGS=? python scripts/longhealth_eval.py \
        --config configs/unified_qwen36_vllm.yaml --task both --workers 10 --distractors 4
 """
 from __future__ import annotations

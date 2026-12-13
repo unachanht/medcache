@@ -4,7 +4,7 @@ source "$(dirname -- "$0")/_common.sh"
 
 "${PYTHON_BIN}" scripts/ablation_multiseed.py \
   --config "${MEDCACHE_CONFIG}" \
-  --benchmark annotations/benchmark_100.json \
+  --benchmark annotations/benchmark.json \
   --pool "${MEDCACHE_POOL:-160}" \
   --min-visits "${MEDCACHE_MIN_VISITS:-8}" \
   --workers "${MEDCACHE_WORKERS:-10}" \

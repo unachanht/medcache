@@ -14,7 +14,7 @@ expensive part (per-fact LLM calls for Mem0/Zep) — the runner caches built sto
 across the our-method ablation, which is LLM-free.
 
 Self-test (synthetic supersession stream, ~20 LLM calls):
-    HF_HOME=/data/hf_home python baselines_faithful.py --gpu 3
+    python baselines_faithful.py --gpu 0
 """
 from __future__ import annotations
 

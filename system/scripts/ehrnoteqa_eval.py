@@ -10,7 +10,7 @@ Tasks:
   task1  the patient's own notes
   task2  own notes + DISTRACTOR notes from other patients (routing/distraction stress)
 
-Run: HF_HOME=/data/hf_home .venv/bin/python scripts/ehrnoteqa_eval.py \
+Run: python scripts/ehrnoteqa_eval.py \
        --config configs/unified_qwen36_vllm.yaml --task both --workers 10 --distractors 3
 """
 from __future__ import annotations

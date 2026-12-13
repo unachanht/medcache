@@ -12,7 +12,7 @@ All EXP2 baselines run through the identical answer() ledger. Reports overall / 
 cross-owner accuracy + input(computed-prefill) tokens + calls; a single-threaded --latency-n probe adds
 p50/p95 total latency + GPU-seconds. Per-item output for cluster-bootstrap CI.
 
-Run:  HF_HOME=/data/hf_home MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> .venv/bin/python scripts/main_table_gated.py \
+Run:  MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> python scripts/main_table_gated.py \
         --config configs/unified_qwen36_vllm.yaml --workers 8 --latency-n 20
 """
 from __future__ import annotations
@@ -80,7 +80,7 @@ def answer_sys(be, sname, P, q, ntok):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
-    ap.add_argument("--benchmark", default="annotations/benchmark_100.json")
+    ap.add_argument("--benchmark", default="annotations/benchmark.json")
     ap.add_argument("--pool", type=int, default=160); ap.add_argument("--min-visits", type=int, default=8)
     ap.add_argument("--workers", type=int, default=8); ap.add_argument("--latency-n", type=int, default=0)
     args = ap.parse_args()
@@ -129,7 +129,7 @@ def main():
                     q["cat"] = "cross_owner" if m.get("cross_owner") else "same"
                     q["concept"] = m.get("concept")
                     retr_items.append((sid, q))
-                else:                                      # legacy benchmark_100: infer owner from supporting atoms
+                else:                                      # legacy benchmark format: infer owner from supporting atoms
                     opa = [o for a in m.get("supporting_atom_ids", []) for o in atom_owners(atom_text.get(sid, {}).get(a, ""))]
                     owners = set(opa)
                     if owners:

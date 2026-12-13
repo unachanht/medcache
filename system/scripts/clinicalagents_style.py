@@ -55,7 +55,7 @@ def main():
     for f in glob.glob(str(REPO / "annotations/gen/patient_*.generated.json")):
         d = json.loads(Path(f).read_text()); atom_text[d["patient_id"]] = {a["id"]: a["text"] for a in d["atoms"]}
     import os as _os
-    bench = json.loads((REPO / _os.environ.get("MEDCACHE_BENCHMARK", "annotations/benchmark_100.json")).read_text())["benchmark"]
+    bench = json.loads((REPO / _os.environ.get("MEDCACHE_BENCHMARK", "annotations/benchmark.json")).read_text())["benchmark"]
     if _os.environ.get("MEDCACHE_CROSS_ONLY") == "1":
         bench = [m for m in bench if m.get("cross_specialty")]
     if int(_os.environ.get("MEDCACHE_LIMIT", "0")):

@@ -8,7 +8,7 @@ Two clinicians each fill a copy (reviewer_1, reviewer_2); `annotate_load.py` the
 kappa on the gold labels, and flags disagreements for adjudication. This produces genuine clinician gold; it
 does NOT author anything itself.
 
-Run:  HF_HOME=/data/hf_home .venv/bin/python scripts/annotate_prepare.py --n 20 --out annotations
+Run:  python scripts/annotate_prepare.py --n 20 --out annotations
 """
 from __future__ import annotations
 
