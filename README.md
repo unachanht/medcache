@@ -43,7 +43,7 @@ These are results reported in the paper with Qwen 3.6-35B-A3B, not results gener
 - **Temporal memory curation.** Structured and free-text EHR entries become clinical facts with validity intervals. A new measurement supersedes the previous value of the same concept, so stale evidence stays out of the answering context.
 - **Overlapping specialty memories.** A concept-to-specialty registry places each valid fact in one or more of ten specialty memories. Shared facts keep one identifier, so combined memories deduplicate cleanly.
 - **Routed memory access.** A learned owner gate picks the specialty memories that hold the evidence for a query. Each specialist reads a stable guideline prefix, which the server can cache, followed by the routed patient evidence.
-- **Adaptive reasoning.** Retrieval and cross-time questions go to a single reader over the routed union. Cross-specialty decisions activate several specialists and a coordinator.
+- **Adaptive reasoning.** The gate scores every specialty from the question text. When one specialty is needed, a single reader answers over the routed union; when more than one is needed, several specialists and a coordinator are activated.
 
 The verification utilities are in [`system/pipeline/verifier.py`](system/pipeline/verifier.py). The evaluation drivers in this release score the reader or coordinator answer directly and do not run a post-answer verification pass.
 

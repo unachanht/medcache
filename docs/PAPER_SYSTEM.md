@@ -46,7 +46,12 @@ Keep the model identifier, served name, and endpoint synchronized with the confi
 bash experiments/01_main_results.sh
 ```
 
-This runs **Ours** on the authorized frozen benchmark. Retrieval questions use a learned owner gate and one reader over the requesting/selected-owner memory union. Cross-specialty questions use active specialty memories, specialist assessments, and a coordinator. The gate uses five patient-disjoint folds as in the supplied reproduction source. Ten specialties are enabled by default.
+This runs **Ours** on the authorized frozen benchmark. The gate reads only the question text and makes two decisions for each question:
+
+- **Execution path.** The gate scores every specialty. When more than one score reaches the threshold (`MEDCACHE_PATH_TAU`, default 0.5), the question takes the multi-specialist path: active specialty memories, specialist assessments, and a coordinator. Otherwise it takes the single-reader path.
+- **Evidence owner.** On the single-reader path, the gate predicts the owner, and one reader answers over the requesting/selected-owner memory union.
+
+Both heads are trained with five patient-disjoint folds, so a question is always routed by heads that never saw its patient. The benchmark's `cross_specialty` label is a training target for the other folds and the key for per-type reporting; it is not read when a question is routed. The run prints how often the inferred path agrees with that label and saves the counts to `main_table_path_selector.json`. Set `MEDCACHE_PATH_SELECT=label` to take the path from the label instead, which isolates the effect of path selection. Ten specialties are enabled by default.
 
 To run the implemented main-table comparison systems as well:
 
@@ -64,6 +69,7 @@ The implementation was imported from the authors' internal snapshot of the paper
 
 Release adaptations:
 
+- The path selector (single reader or several specialists) in `system/router.py` was re-implemented for this release, because the script used for the paper experiments is no longer available. It follows the same rule, more than one specialty score above a threshold, but regenerated accuracies can differ from the reported ones.
 - The shared `Fact` contract lives in `clinical_facts.py`; unrelated dataset adapters and a synthetic pilot generator were excluded.
 - The common medication/note fact helper no longer labels real source records as synthetic. Its text, timestamps, validity windows, and concept/status fields are preserved.
 - The final gated method is named **Ours** and is the default; comparison methods require explicit selection. Latency probes honor that selection.

@@ -58,13 +58,42 @@ class PaperSystemTests(unittest.TestCase):
         self.assertEqual(cost['calls'], 1)
         self.assertEqual(prompts[0].count('potassium: 4'), 1)
         self.assertIn('troponin: 0.1', prompts[0])
-        question['kind'] = 'cross'
+        # the execution path follows the gate's decision, not the benchmark label
+        question['path'] = 'cross'
         backend = RecordingBackend()
         pred, cost = answer_sys(backend, 'Ours', patient, question, backend.ntok)
         self.assertEqual(pred, 0)
         self.assertEqual(cost['calls'], 3)
         self.assertEqual([c['stage'] for c in backend.client.calls],
                          ['specialist_assessment', 'specialist_assessment', 'coordinator'])
+
+    def test_path_selector_ignores_task_label(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest('torch is not installed')
+        from router import cross_validated_gate, patient_folds, select_path
+        self.assertEqual(select_path([0.9, 0.2, 0.1]), 'local')
+        self.assertEqual(select_path([0.9, 0.7, 0.1]), 'cross')
+        self.assertEqual(select_path([0.9, 0.7, 0.1], tau=0.8), 'local')
+        torch.manual_seed(0)
+        # invented embeddings: dimension k is "on" when the question needs specialty k
+        needs = [[0], [1], [2], [0, 1], [1, 2], [0, 2]] * 10
+        targets = torch.zeros(len(needs), 3)
+        for row, spec in enumerate(needs):
+            targets[row, spec] = 1.0
+        features = targets * 4 + 0.05 * torch.randn(len(needs), 3)
+        patients = [i // 2 for i in range(len(needs))]
+        owners = [spec[0] if len(spec) == 1 else None for spec in needs]
+        folds = patient_folds([p for p, o in zip(patients, owners) if o is not None], patients, seed=0)
+        self.assertEqual(set().union(*folds), set(patients))
+        self.assertEqual(sum(len(f) for f in folds), len(set(patients)))
+        out = cross_validated_gate(features, patients, owners, targets, folds, tau=0.5)
+        expected = ['cross' if len(spec) > 1 else 'local' for spec in needs]
+        self.assertGreaterEqual(sum(a == b for a, b in zip(out['path'], expected)), int(0.9 * len(needs)))
+        labelled = [i for i, o in enumerate(owners) if o is not None]
+        self.assertGreaterEqual(sum(out['owner'][i] == owners[i] for i in labelled), int(0.9 * len(labelled)))
+        self.assertTrue(all(o is not None for o in out['owner']))
 
     def test_all_guideline_hashes(self):
         manifest = ROOT / 'system/data/guideline_modules/manifest.json'

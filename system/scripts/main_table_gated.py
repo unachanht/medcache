@@ -4,7 +4,11 @@ main table" blocker: previously the 0.938 gate lived only in a 128-Q retrieval s
 table's Ours row was Active-Union-Routed with cross stitched as a constant.
 
 Ours (the frozen method):
-  retrieval  -> learned gate predicts owner -> lean {requesting + gate_owner} memory union -> ONE reader
+  path       -> the gate scores every specialty from the question text; more than one score >= tau sends the
+               question to the multi-specialist path, otherwise to the single-reader path. The benchmark's
+               cross_specialty label is NOT read at test time (it is a training label for the other folds and
+               the key for per-type reporting). MEDCACHE_PATH_SELECT=label restores label-given paths.
+  local      -> learned gate predicts owner -> lean {requesting + gate_owner} memory union -> ONE reader
   cross      -> active-set routing -> specialist assessments -> coordinator  (== Ours-Union-Routed cross;
                the cross path is selector-independent, but here it is ACTUALLY RUN per system, not a constant)
 
@@ -46,6 +50,10 @@ if _ONLY.lower() != "all":
         raise ValueError(f"MEDCACHE_ONLY_SYS must be all or known system names; got {_ONLY!r}")
     MAIN_SYS = [s for s in MAIN_SYS if s in selected]
 TAU = 0.5
+PATH_SELECT = os.environ.get("MEDCACHE_PATH_SELECT", "gate").strip().lower()   # gate: inferred | label: given
+if PATH_SELECT not in ("gate", "label"):
+    raise ValueError(f"MEDCACHE_PATH_SELECT must be gate or label; got {PATH_SELECT!r}")
+PATH_TAU = float(os.environ.get("MEDCACHE_PATH_TAU", TAU))
 
 
 def atom_owners(text):
@@ -71,9 +79,10 @@ def gated_local(be, P, q, ntok):
 
 def answer_sys(be, sname, P, q, ntok):
     if sname == "Ours":
-        if q["kind"] == "local":
+        if q.get("path", q["kind"]) == "local":      # path: decided by the gate; kind: benchmark label (reporting)
             return gated_local(be, P, q, ntok)
-        return answer(be, SYSTEMS["Ours-Union-Routed"], P, q, "natural", ntok)   # cross: active-set coordinator
+        # cross: active-set coordinator; answer() branches on q["kind"], so hand it the gate's decision
+        return answer(be, SYSTEMS["Ours-Union-Routed"], P, dict(q, kind="cross"), "natural", ntok)
     return answer(be, SYSTEMS[sname], P, q, "natural", ntok)
 
 
@@ -123,6 +132,7 @@ def main():
             rs = [s for s in m.get("required_specialties", []) if s in SM.SPECIALTIES] or ["nephrology"]
             q = {"stem": m["question"], "options": m["options"], "gold_idx": m["gold_index"],
                  "kind": "cross" if m.get("cross_specialty") else "local", "specialty": rs[0], "cat": "crossq"}
+            q["needs"] = rs if q["kind"] == "cross" else [rs[0]]   # path-head training target (other folds only)
             if q["kind"] == "local":
                 if m.get("owner") in SM.SPECIALTIES:      # clean routing_bench item: explicit annotation-free owner label
                     q["primary"] = m["owner"]
@@ -136,33 +146,45 @@ def main():
                         q["cat"] = "same" if rs[0] in owners else ("cross_owner" if owners <= P_by[sid]["active"] else "missed")
                         q["primary"] = Counter(opa).most_common(1)[0][0]
                         retr_items.append((sid, q))
+                if "primary" in q:
+                    q["needs"] = [q["primary"]]
             QS.append((sid, q))
 
     # ---- learned gate: frozen configured-backbone embeddings + 5-fold CV BY PATIENT over labelled retrieval Qs ----
     if "Ours" in MAIN_SYS:
         import torch
         from _model import Qwen3
-        from router import Embed, fit_softmax
+        from router import Embed, cross_validated_gate, patient_folds
         gpu = int(os.environ.get("EMBED_GPU", "0"))
         embed_model = os.environ.get("MEDCACHE_EMBED_MODEL", cfg["model"]["id"])
         embed = Embed(Qwen3(embed_model, gpu=gpu))
-        X = embed.batch_embed([q["stem"] for _, q in retr_items]).float(); dim = X.shape[1]
+        X = embed.batch_embed([q["stem"] for _, q in QS]).float()
         SPEC = SM.SPECIALTIES; sidx = {s: i for i, s in enumerate(SPEC)}
-        y = torch.tensor([sidx[q["primary"]] for _, q in retr_items])
-        import random
-        pts = sorted({sid for sid, _ in retr_items}); random.Random(0).shuffle(pts)
-        owner_ok = 0
-        for fold in [set(pts[i::5]) for i in range(5)]:
-            tr = [i for i, (sid, _) in enumerate(retr_items) if sid not in fold]
-            te = [i for i, (sid, _) in enumerate(retr_items) if sid in fold]
-            head = fit_softmax(X[tr], y[tr], dim, len(SPEC))
-            with torch.no_grad():
-                pr = torch.softmax(head(X[te]), -1)
-            for j, i in enumerate(te):
-                c, k = pr[j].max(0); retr_items[i][1]["gate_owner"] = SPEC[k.item()]; retr_items[i][1]["gate_conf"] = c.item()
-                owner_ok += int(SPEC[k.item()] == retr_items[i][1]["primary"])
+        in_retr = {id(q) for _, q in retr_items}
+        owner_labels = [sidx[q["primary"]] if id(q) in in_retr else None for _, q in QS]
+        targets = torch.zeros(len(QS), len(SPEC))
+        for i, (_, q) in enumerate(QS):
+            for spec in q["needs"]:
+                targets[i, sidx[spec]] = 1.0
+        folds = patient_folds([sid for sid, _ in retr_items], [sid for sid, _ in QS], seed=0)
+        G = cross_validated_gate(X, [sid for sid, _ in QS], owner_labels, targets, folds, PATH_TAU)
+        for i, (_, q) in enumerate(QS):
+            if G["owner"][i] is not None:
+                q["gate_owner"] = SPEC[G["owner"][i]]; q["gate_conf"] = G["owner_conf"][i]
+            q["path"] = G["path"][i] if PATH_SELECT == "gate" else q["kind"]
+        owner_ok = sum(int(q["gate_owner"] == q["primary"]) for _, q in retr_items)
         print(f"[gate] owner top-1 acc {owner_ok/len(retr_items):.3f} over {len(retr_items)} retrieval Qs "
               f"(same/cross_owner/missed = {Counter(q['cat'] for _, q in retr_items)})", flush=True)
+        agree = Counter((q["kind"], G["path"][i]) for i, (_, q) in enumerate(QS))
+        n_ok = agree[("local", "local")] + agree[("cross", "cross")]
+        PATH_REPORT = {"mode": PATH_SELECT, "tau": PATH_TAU, "n": len(QS), "agree_with_task_label": n_ok,
+                       "label_local_pred_local": agree[("local", "local")], "label_local_pred_cross": agree[("local", "cross")],
+                       "label_cross_pred_cross": agree[("cross", "cross")], "label_cross_pred_local": agree[("cross", "local")]}
+        print(f"[gate] path selector (tau={PATH_TAU}): agrees with the task label on {n_ok}/{len(QS)} questions; "
+              f"label local -> cross {agree[('local', 'cross')]}, label cross -> local {agree[('cross', 'local')]}; "
+              f"paths used for Ours: {PATH_SELECT}", flush=True)
+    else:
+        PATH_REPORT = None
 
     # ---- parallel accuracy + token/call ledger over all systems x 188 MCQs ----
     _tls = threading.local()
@@ -190,7 +212,8 @@ def main():
             if q["cat"] in ("same", "cross_owner"):
                 r[q["cat"]][0] += 1; r[q["cat"]][1] += ok
             _add(r["cost"], cost)
-            items.append({"pid": sid, "system": s, "kind": q["kind"], "cat": q["cat"], "ok": ok})
+            items.append({"pid": sid, "system": s, "kind": q["kind"], "cat": q["cat"], "ok": ok,
+                          "path": q.get("path", q["kind"]) if s == "Ours" else None})
             done += 1
             if done % 400 == 0:
                 print(f"  {done}/{len(tasks)} ({time.perf_counter()-t0:.0f}s)", flush=True)
@@ -216,6 +239,8 @@ def main():
     ensure_runtime_dirs()
     (GENERATED_RESULTS_DIR / f"main_table_gated_items{sfx}.json").write_text(json.dumps(items))
     (GENERATED_RESULTS_DIR / f"main_table_unified{sfx}.json").write_text(json.dumps(TAB, indent=1))
+    if PATH_REPORT:
+        (GENERATED_RESULTS_DIR / f"main_table_path_selector{sfx}.json").write_text(json.dumps(PATH_REPORT, indent=1))
 
     # ---- single-threaded latency probe: p50/p95 total latency + GPU-seconds, balanced subset ----
     if args.latency_n:

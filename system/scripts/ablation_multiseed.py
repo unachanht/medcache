@@ -7,6 +7,10 @@ Ablations (toggle ONE component off the full pipeline):
   -gate           replace learned gate with requesting-specialty-only selection (local); cross unchanged
   -coordination   cross answered by a single reader over the active union (no specialists, no coordinator)
 
+Path selection: as in main_table_gated.py, the gate decides from the question text whether a question takes the
+single-reader or the multi-specialist path (MEDCACHE_PATH_SELECT=label restores label-given paths). The -gate
+ablation removes owner selection only; the path decision stays.
+
 Multi-seed: Full is re-run over --seeds (gate 5-fold CV shuffle differs per seed) -> mean +/- sd + per-item CI.
 
 Run: MEDCACHE_EXPAND_K=1 EMBED_GPU=<free> python scripts/ablation_multiseed.py \
@@ -30,6 +34,11 @@ from annotate_prepare import load_prescriptions
 from scripts.mas_factorial_e2e import answer, SYSTEMS, _call, _ctx, _mcq, _decomp, _parse, _zero, _add, COORD_BUDGET, NAT_FULL_CAP, DIRECT_BUDGET
 from scripts.exp2_run import full_record
 from build_mcq import FULL
+
+PATH_SELECT = os.environ.get("MEDCACHE_PATH_SELECT", "gate").strip().lower()   # gate: inferred | label: given
+if PATH_SELECT not in ("gate", "label"):
+    raise ValueError(f"MEDCACHE_PATH_SELECT must be gate or label; got {PATH_SELECT!r}")
+PATH_TAU = float(os.environ.get("MEDCACHE_PATH_TAU", "0.5"))
 
 ABLATIONS = ["Full", "-validity", "-ownership", "-gate", "-coordination"]
 
@@ -64,7 +73,7 @@ def answer_abl(be, abl, P, q, ntok):
     if abl == "-ownership":                                    # single central pool, no routing (== KnowledgeUnion)
         return answer(be, SYSTEMS["Central-KnowledgeUnion"], P, q, "natural", ntok) if q["kind"] == "cross" \
             else answer(be, SYSTEMS["Central-KnowledgeUnion"], P, q, "natural", ntok)
-    if q["kind"] == "local":
+    if q.get("path", q["kind"]) == "local":                    # path: decided by the gate; kind: benchmark label
         pred, c = lean_local(be, P, q, ntok, use_gate=(abl != "-gate"), mems_key=mems_key)
         return pred, c
     # cross
@@ -72,7 +81,7 @@ def answer_abl(be, abl, P, q, ntok):
         return cross_single(be, P, q, ntok, mems_key)
     # Full / -validity / -gate: active-set specialists + coordinator (over the chosen memory)
     Praw = dict(P); Praw["mems"] = P[mems_key]                 # coordinator reads P["mems"]; swap for -validity
-    return answer(be, SYSTEMS["Ours-Union-Routed"], Praw, q, "natural", ntok)
+    return answer(be, SYSTEMS["Ours-Union-Routed"], Praw, dict(q, kind="cross"), "natural", ntok)   # gate-decided path
 
 
 def build_cohort(cfg, args):
@@ -142,6 +151,7 @@ def build_cohort(cfg, args):
             q = {"stem": m["question"], "options": m["options"], "gold_idx": m["gold_index"],
                  "kind": "cross" if m.get("cross_specialty") else "local", "specialty": rs[0],
                  "cat3": _cat3(m)}
+            q["needs"] = rs if q["kind"] == "cross" else [rs[0]]   # path-head training target (other folds only)
             if q["kind"] == "local":
                 if m.get("owner") in SM.SPECIALTIES:      # clean routing_bench item: explicit annotation-free owner label
                     q["primary"] = m["owner"]; retr.append((sid, q))
@@ -149,28 +159,36 @@ def build_cohort(cfg, args):
                     opa = [o for a in m.get("supporting_atom_ids", []) for o in atom_owners(atom_text.get(sid, {}).get(a, ""))]
                     if opa:
                         q["primary"] = Counter(opa).most_common(1)[0][0]; retr.append((sid, q))
+                if "primary" in q:
+                    q["needs"] = [q["primary"]]
             QS.append((sid, q))
     return be, ntok, P_by, QS, retr
 
 
-def fit_gate(retr, seed, model_id):
+def fit_gate(QS, retr, seed, model_id):
+    """Out-of-fold gate outputs for every question: owner (local path) and path (local vs cross)."""
     from _model import Qwen3
-    from router import Embed, fit_softmax
+    from router import Embed, cross_validated_gate, patient_folds
     if not hasattr(fit_gate, "emb"):
         fit_gate.emb = Embed(Qwen3(model_id, gpu=int(os.environ.get("EMBED_GPU", "2"))))
-        fit_gate.X = fit_gate.emb.batch_embed([q["stem"] for _, q in retr]).float()
-    X = fit_gate.X; dim = X.shape[1]
+        fit_gate.X = fit_gate.emb.batch_embed([q["stem"] for _, q in QS]).float()
+    X = fit_gate.X
     SPEC = SM.SPECIALTIES; sidx = {s: i for i, s in enumerate(SPEC)}
-    y = torch.tensor([sidx[q["primary"]] for _, q in retr])
-    pts = sorted({sid for sid, _ in retr}); random.Random(seed).shuffle(pts)
-    for fold in [set(pts[i::5]) for i in range(5)]:
-        tr = [i for i, (sid, _) in enumerate(retr) if sid not in fold]
-        te = [i for i, (sid, _) in enumerate(retr) if sid in fold]
-        head = fit_softmax(X[tr], y[tr], dim, len(SPEC))
-        with torch.no_grad():
-            pr = torch.softmax(head(X[te]), -1)
-        for j, i in enumerate(te):
-            _, k = pr[j].max(0); retr[i][1]["gate_owner"] = SPEC[k.item()]
+    in_retr = {id(q) for _, q in retr}
+    owner_labels = [sidx[q["primary"]] if id(q) in in_retr else None for _, q in QS]
+    targets = torch.zeros(len(QS), len(SPEC))
+    for i, (_, q) in enumerate(QS):
+        for spec in q["needs"]:
+            targets[i, sidx[spec]] = 1.0
+    folds = patient_folds([sid for sid, _ in retr], [sid for sid, _ in QS], seed=seed)
+    G = cross_validated_gate(X, [sid for sid, _ in QS], owner_labels, targets, folds, PATH_TAU)
+    for i, (_, q) in enumerate(QS):
+        if G["owner"][i] is not None:
+            q["gate_owner"] = SPEC[G["owner"][i]]
+        q["path"] = G["path"][i] if PATH_SELECT == "gate" else q["kind"]
+    agree = sum(int(q["kind"] == G["path"][i]) for i, (_, q) in enumerate(QS))
+    print(f"[gate] seed {seed}: path selector (tau={PATH_TAU}) agrees with the task label on {agree}/{len(QS)} "
+          f"questions; paths used: {PATH_SELECT}", flush=True)
 
 
 def run_system(be_factory, P_by, QS, abl, workers):
@@ -212,7 +230,7 @@ def main():
     ALL_ITEMS = {}
 
     if args.mode in ("both", "ablation"):
-        fit_gate(retr, seeds[0], embed_model)
+        fit_gate(QS, retr, seeds[0], embed_model)
         print(f"=== ablation @ seed {seeds[0]} ===", flush=True)
         for abl in ABLATIONS:
             t0 = time.perf_counter()
@@ -224,7 +242,7 @@ def main():
         print("\n=== multi-seed (Full) ===", flush=True)
         OUT["multiseed"]["Full"] = {}
         for sd in seeds:
-            fit_gate(retr, sd, embed_model)
+            fit_gate(QS, retr, sd, embed_model)
             res, items = run_system(be_factory, P_by, QS, "Full", args.workers)
             OUT["multiseed"]["Full"][f"seed{sd}"] = res; ALL_ITEMS[f"Full@{sd}"] = items
             print("seed %d: overall %.3f  retr %.3f  cross %.3f" % (sd, res["overall"], res["retr"], res["cross"]), flush=True)
