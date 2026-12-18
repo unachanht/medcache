@@ -123,13 +123,11 @@ This runs on CPU with invented records. It checks imports, memory behavior, the 
 ## Citation
 
 ```bibtex
-@inproceedings{chan2027medcache,
-  title     = {{MedCache}: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents},
-  author    = {Chan, Hei Ting (Una) and Wu, Chenwei and Liu, Xueshen and
-               Zheng, Boyuan and Shen, Liyue and Chen, Jiasi and Mao, Z. Morley},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027},
-  note      = {Extended version: arXiv:2608.29528}
+@article{chan2026medcache,
+  title={MedCache: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents},
+  author={Chan, Hei Ting and Wu, Chenwei and Liu, Xueshen and Zheng, Boyuan and Shen, Liyue and Chen, Jiasi and Mao, Z Morley},
+  journal={arXiv preprint arXiv:2608.29528},
+  year={2026}
 }
 ```
 
